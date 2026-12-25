@@ -1,0 +1,13 @@
+R 10 b(R) 3628800 {2: 8, 3: 4, 5: 2, 7: 1} k range 1 30000001
+done 1 200001 hits 0 t=130.7
+done 200001 400001 hits 0 t=258.3
+done 400001 600001 hits 0 t=391.4
+done 600001 800001 hits 0 t=527.9
+done 800001 1000001 hits 0 t=667.3
+done 1000001 1200001 hits 0 t=811.7
+done 1200001 1400001 hits 0 t=968.6
+done 1400001 1600001 hits 0 t=1118.5
+done 1600001 1800001 hits 0 t=1265.8
+done 1800001 2000001 hits 0 t=1413.0
+done 2000001 2200001 hits 0 t=1561.4
+client_loop: send disconnect: Connection reset

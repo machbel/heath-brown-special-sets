@@ -1,0 +1,29 @@
+Ancillary files: computations of a(R) = min tau over special sets with R elements.
+
+a_search.py     program 1 (the element alone in its class mod 2 at 0, signed odd divisors).
+                Used for the full scan R = 10:  python a_search.py 10 k_lo k_hi threads 200000
+                (scans k_lo <= k < k_hi)
+a_check2.py     program 2 (min D = 0, positive divisors, (*) by counting residue classes).
+a_search3.py    program 3 (2-adically closest pair at {0,u}).
+verify6.py      exact verification of a set D: CRT translate, definition, both forms of (*).
+check_sets.py   checks the sets for R = 10 and R = 11 given in the paper.
+hub_big.py      hub search (sets with a point o whose mu_o is smooth over given primes,
+                all points within Xmax of o); finds the least tau below Tmax.
+                R = 11:  python hub_big.py 11 9.7e24 19 - 6e4
+check_coverage.py  python check_coverage.py a10_k*.log
+                checks that the blocks of the R = 10 scan cover 1 <= k <= 426599173.
+
+Logs of the R = 10 scan with program 1 (tau = 3628800 k), split by range of k:
+  a10_k1_2200000.log, a10_k2200001_40000000.log, a10_k40000001_197000000.log,
+  a10_k197000001_200000000.log, a10_k200000001_260000000.log,
+  a10_k260000001_426599173.log
+The only HIT is at k = 426599173 (tau = 1548043078982400). The run for k in
+[40000001, 197000001) was stopped once that range was covered; the range
+[197000001, 200000001) was run separately.
+a10_program3_k1_400000.log   program 3, R = 10, k <= 400000.
+a9_scan.log, a9_check2.log   R = 9 with programs 1 and 2.
+
+h11_p7_x6e4_T97e23.log  the R = 11 hub search above; its last SET line is the set E
+                of the paper (translated so that min E = 0).
+
+Requirements: Python 3, numpy, numba.

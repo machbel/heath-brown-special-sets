@@ -1,0 +1,51 @@
+# Heath-Brown's special sets: a quadratic lower bound, a τ–diameter trade-off, and computations
+
+Preprint, with its search code and logs. The paper is [`paper/special.pdf`](paper/special.pdf) and its source is [`paper/special.tex`](paper/special.tex).
+
+A finite set {m₁ < … < m_R} of positive integers is **special** if m_j − m_i = gcd(m_i, m_j) for all i < j. Heath-Brown introduced these sets, and they drive the best known upper bounds towards Erdős problem #368. Let τ be the least common multiple of the differences and Δ the diameter of the set.
+
+## Results
+
+**Proved in the paper:**
+- log m_R ≥ (log 2/π²)·R² − log 2;
+- log τ ≥ (2 − O(R^(−1/3)))·(log 2/π²)·R²;
+- the trade-off log τ ≫ min(R³, R⁴/log Δ);
+- log Δ ≥ (1/3 − o(1))·R log R;
+- explicit versions of Heath-Brown's constructions;
+- a relaxed model which shows that order R² is the limit of these lower-bound methods.
+
+**Computed (exhaustive searches; the evidence is computational, not a proof):**
+
+a(R) is the least τ over special sets with R elements (OEIS [A221279](https://oeis.org/A221279)).
+
+| R | a(R) | status |
+|---|---|---|
+| 2–4 | 1, 2, 12 | agrees with OEIS |
+| 5 | **72** | OEIS currently lists 120 |
+| 6 | **3600** | OEIS currently lists 5040 |
+| 7 | 131040 | agrees with OEIS |
+| 8 | **18083520** | new |
+| 9 | **5182531200** | new |
+| 10 | **1548043078982400** | new; rests on a single program (a full scan, k ≤ 426599173) |
+| 11 | a(10) < a(11) ≤ **1771534996138653729984000** | upper bound from an explicit set |
+
+The R = 11 upper bound comes from E = {0, 900, 2880, 3510, 5400, 6240, 6345, 6400, 6912, 9600, 10800}, whose translate 1447712758224486956217600 + E is special.
+
+## Reproducing
+
+Everything is in [`anc/`](anc/); see [`anc/README.txt`](anc/README.txt). It needs Python 3 with numpy and numba.
+
+```
+cd anc
+python check_sets.py                       # checks the R = 10 and R = 11 sets from the definition
+python check_coverage.py a10_k*.log        # checks that the R = 10 scan covers 1 <= k <= 426599173
+python a_search.py 9 1 42846 8 200000      # recomputes a(9) = 120960*42845 (k_hi exclusive; ~30 s)
+```
+
+## Provenance
+
+The arguments and computations were developed with extensive assistance from AI models, and automated adversarial referee passes checked the proofs and the numerical claims. The author has checked the proofs and all numerical claims. No independent human mathematician has refereed the paper yet.
+
+## License
+
+The code is under the MIT license ([`LICENSE`](LICENSE)). The paper is © 2026 Víctor Gómez, distributed under CC BY 4.0.

@@ -1,0 +1,1000 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{heuristic}[theorem]{Heuristic}
+
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\title[Heath-Brown's special sets]{Heath-Brown's special sets: a quadratic lower bound,\\ a $\tau$--diameter trade-off, and computations}
+\author{Victor Gomez Estevez}
+\address{Independent researcher}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+A finite set $\{m_1<\dots<m_R\}$ of positive integers is \emph{special} if $m_j-m_i=\gcd(m_i,m_j)$ for all $i<j$. Such sets were introduced by Heath-Brown and are the engine behind several results on consecutive smooth numbers and consecutive almost-primes, including, to our knowledge, the best known upper bounds towards Erd\H{o}s problem \#368. Let $\tau$ be the least common multiple of the differences and $\Delta$ the diameter of the set. Heath-Brown proved $R\log R\ll \min\log\tau\ll R^3\log R$. We prove $\log m_R\ge (\log 2/\pi^2)R^2-\log 2$ and $\log\tau\ge \bigl(2-O(R^{-1/3})\bigr)(\log 2/\pi^2)R^2$, and a trade-off $\log\tau\gg\min\bigl(R^3,\,R^4/\log\Delta\bigr)$; the latter shows that Heath-Brown's upper bound is sharp up to a factor $\log^2R$ among sets with $\log\Delta\ll R\log R$. We also show that every special set has $\log\Delta\ge(\tfrac13-o(1))R\log R$, which with Heath-Brown's construction gives $\min\log\Delta\asymp R\log R$. In the other direction we make his upper bounds explicit: there are special sets with $\log\Delta\le(2+o(1))R\log R$ and $\log\tau,\log m_R\le(\frac56+o(1))R^3\log R$. The order $R^2$ is the limit of the method: all these lower-bound arguments for $\tau$ apply to a relaxed model in which the weights $\log p$ are replaced by arbitrary positive reals, and this model has solutions of total weight $O(R^2)$, even when the level structure at every prime $p<R$ is prescribed exactly. Finally, we compute the minimal value of $\tau$ for $R\le 10$ (for $R=10$ with a single program). This corrects two terms of OEIS A221279, which should read $a(5)=72$ and $a(6)=3600$, and adds $a(8)=18083520$, $a(9)=5182531200$ and $a(10)=1548043078982400$; we also give an explicit special set with $11$ elements which shows $a(11)\le 1771534996138653729984000$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\begin{definition}
+A set $S=\{m_1<m_2<\dots<m_R\}$ of positive integers is \emph{special} if
+\[
+m_j-m_i=\gcd(m_i,m_j)\qquad(1\le i<j\le R).
+\]
+For any finite set $D$ of integers we write
+\[
+\tau(D)=\lcm\{|d-d'|: d,d'\in D,\ d\ne d'\},\qquad \Delta(D)=\max D-\min D .
+\]
+\end{definition}
+
+Equivalently, $S$ is special if and only if $(m_j-m_i)\mid m_i$ for all $i<j$ (since $\gcd(m_i,m_j)$ always divides $m_j-m_i$), or if and only if every ratio $m_j/m_i$ ($i<j$) has the form $(n+1)/n$ with $n\in\mathbb{N}$. Throughout, $\log_k$ denotes the $k$-fold iterated logarithm and $P(m)$ the largest prime factor of $m$. Special sets of every size exist; this was proved by Heath-Brown \cite{HB84} in his work on the divisor function at consecutive integers. The quantitative theory is in \cite{HB87} and in the note \cite{HB99}. We have not had access to \cite{HB87}; its statements are quoted here from \cite{HB99}. Heath-Brown proved that every special set satisfies $\log m_R,\log\tau\gg R\log R$ (\cite[Theorem~4]{HB87}, as quoted in \cite[(1)]{HB99}). The construction of special sets with $\log m_R,\log\tau\ll R^3\log R$ stated in \cite[Theorem~3]{HB87} (as quoted in \cite[(2)]{HB99}) had a gap, which Heath-Brown repaired in \cite{HB99}: there he proves that for every $R\ge2$ there is a special set whose diameter $\Delta$ satisfies $\log\Delta\ll R\log R$ \cite[Theorem~1]{HB99}; since $\tau$ is the least common multiple of fewer than $R^2$ differences, each at most $\Delta$, this gives $\log\tau\ll R^3\log R$. The same bound for $\log m_R$ follows, because the special translate of such a set can be taken with $m_1\le\tau$ (Lemma~\ref{lem:transl}), so that $m_R\le\tau+\Delta\le2\tau$. He also shows $\log\Delta\gg R$ for every special set \cite[Theorem~2]{HB99}, and notes that only a factor of a logarithm separates the two bounds for $\log\Delta$; Theorem~\ref{thm:diam} below removes it. The bounds $R\log R\ll\min\log\tau\ll R^3\log R$ are the ones recorded in the OEIS entry A221279 \cite{OEIS} as of December 2026.
+
+Special sets are useful because of a pigeonhole argument. Write $m_i=gk$ and $m_j=g(k+1)$ with $g=\gcd(m_i,m_j)$. Then the identity
+\[
+(k+1)(m_it+1)-k(m_jt+1)=1
+\]
+shows that $n=k(m_jt+1)$ and $n+1=(k+1)(m_it+1)$ are consecutive integers. If $m_it+1$ and $m_jt+1$ are both ``nice'' (smooth, or with a large prime factor) and $k,k+1\le m_R$ are small, then $n$ and $n+1$ are both nice. The details for smooth numbers are in Balog, Erd\H{o}s and Tenenbaum \cite[Theorem~3]{BET}. The method needs many special elements ($R$ large) that are not too large ($m_R$ small). Hildebrand \cite{Hil85} and Heath-Brown \cite{HB87} use the same idea for consecutive integers with large prime factors, and \cite{BET} use it to show that $P(n(n+1))\le\exp\bigl(c\log n\log_3n/\log_2n\bigr)$ for infinitely many $n$. (Their Theorem~3 is a counting estimate; the statement for infinitely many $n$ is a direct consequence.) To our knowledge this is the best known upper bound in Erd\H{o}s problem \#368 \cite{EP368}. Hildebrand's survey \cite{Hil97} discusses these questions.
+
+The gap between $R\log R$ and $R^3\log R$ is therefore the gap between what the method could give and what is known to work. We narrow it from below, give explicit constants in the upper bounds, and explain where any improvement must come from.
+
+\begin{theorem}\label{thm:main}
+Let $S=\{m_1<\dots<m_R\}$ be special, $R\ge2$. Then
+\[
+\log(2m_R)\ \ge\ \frac{\log 2}{4\sin^2(\pi/2R)}\ \ge\ \frac{\log2}{\pi^2}\,R^2 ,
+\qquad
+\log(2\tau(S))\ \ge\ \frac{\log 2}{4\sin^2(\pi/2R)}-\frac{2\log2}{R}.
+\]
+Moreover, with $\mu_i=\lcm_{j\ne i}|m_j-m_i|$ (a divisor of both $m_i$ and $\tau(S)$),
+\[
+\sum_{i=1}^R\log \mu_i\ \ge\ \frac{\log2}{12}(R^3-R)-(R+1)\log 2 ,\qquad
+\sum_{i=1}^R\log m_i\ \ge\ \frac{\log2}{12}(R^3-R)-R\log 2 .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:tradeoff}
+Let $S$ be special with $R\ge 3$ elements, and let $A=\sum_i\log\mu_i$ and $\mathcal{L}=\sum_{i<j}\log(m_j-m_i)$. Then
+\[
+\log\tau(S)\ \ge\ \frac{A^2}{A+2\mathcal{L}}\ \ge\ \frac{A^2}{A+R(R-1)\log\Delta(S)} .
+\]
+Consequently, with $c_1=\log 2/12$,
+\[
+\log\tau(S)\ \ge\ (1-o(1))\min\Bigl(\frac{c_1}{2}R^3,\ \frac{c_1^2}{2}\frac{R^4}{\log\Delta(S)}\Bigr)\qquad(R\to\infty).
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:two}
+Let $S$ be special with $R\ge28$ elements. Then
+\[
+\log\tau(S)\ \ge\ \frac{2\log 2}{\pi^2}\,R^2\bigl(1-3R^{-1/3}\bigr)
+\]
+(for $R\le27$ the right-hand side is not positive). Moreover, for every special set with $R\ge2$ elements, with $\bar t=\frac1R\sum_i\log\mu_i$,
+\[
+\sum_{i=1}^R(\log\mu_i-\bar t)^2\ \le\ \log\tau(S)\,\bigl(\log\tau(S)-\log\Delta(S)+2\log2\bigr),
+\]
+and the right-hand side is at most $(\log\tau(S))^2$ if $R\ge4$.
+\end{theorem}
+
+\begin{theorem}\label{thm:diam}
+Let $S=\{m_1<\dots<m_R\}$ be special. Then, as $R\to\infty$,
+\[
+\sum_{i<j}\log(m_j-m_i)\ \ge\ \bigl(\tfrac16-o(1)\bigr)R^3\log R,\qquad \log\Delta(S)\ \ge\ \bigl(\tfrac13-o(1)\bigr)R\log R .
+\]
+Consequently, by \cite[Theorem~1]{HB99}, the least diameter $\Delta$ of a special set with $R$ elements satisfies $\log\Delta\asymp R\log R$.
+\end{theorem}
+
+\begin{theorem}\label{thm:B}
+For every $R\ge2$ there is a special set $S_R$ with $R$ elements such that
+\[
+\limsup_{R\to\infty}\frac{\log\Delta(S_R)}{R\log R}\le2,\qquad \limsup_{R\to\infty}\frac{\log\tau(S_R)}{R^3\log R}\le\frac56,\qquad \limsup_{R\to\infty}\frac{\log\max S_R}{R^3\log R}\le\frac56 .
+\]
+\end{theorem}
+
+Theorem~\ref{thm:two} doubles the constant of Theorem~\ref{thm:main} for $\tau$ as $R\to\infty$. Its explicit form is weak for moderate $R$; the bounds of Corollary~\ref{cor:Bprime} are better there, and Remark~\ref{rem:two}(2) says from which $R$ on Theorem~\ref{thm:two} takes over. It does so by combining the bound of Theorem~\ref{thm:main} for the largest $\mu_i$ with a dual bound for the largest cofactor $\tau/\mu_i$, and by showing that the numbers $\log\mu_i$ are concentrated, so that both bounds apply, up to a small loss, to the same index $i$; and $\tau=\mu_i\cdot(\tau/\mu_i)$. The bound for $\log m_R$ in Theorem~\ref{thm:main} keeps the constant $\log2/\pi^2$. The reason is that the second factor $\tau/\mu_i$ has no counterpart for $m_i$, and a bound for $\tau$ does not transfer to $m_R$, since $\tau(S)>m_R$ does occur (for instance for the set with $R=9$ in Table~\ref{tab:min}). The order $R^2$ is not changed by any of this.
+
+Theorem~\ref{thm:tradeoff} says that any special set with $\log\Delta\le R^{1+o(1)}$ has $\log\tau\ge R^{3-o(1)}$; more precisely, $\log\tau\le R^{3-\delta}$ forces $\log\Delta\gg R^{1+\delta}$. Heath-Brown's construction \cite[Theorem~1]{HB99} has $\log\Delta\ll R\log R$, which by Theorem~\ref{thm:diam} is the least possible order, and for every special set with this property Theorem~\ref{thm:tradeoff} gives $\log\tau\gg R^3/\log R$. So within this class his bound $R^3\log R$ is sharp up to $\log^2R$ (and it is sharp for the sets of Theorem~\ref{thm:B}; see Corollary~\ref{cor:Bexact}), and any construction substantially better must have much larger diameter. A construction with $\log\tau\le R^{2+o(1)}$, which is what Theorems~\ref{thm:main} and~\ref{thm:two} allow, would need $\log\Delta\ge R^{2-o(1)}$. It would also need the $\log p$-weighted average size $A/\log\tau$ of the prime-power ``levels'' of $\tau$ (Section~\ref{sec:tradeoff}) to be $R^{1-o(1)}$. Proposition~\ref{prop:C} refines the trade-off: $\log\Delta$ may be replaced by its excess over the forced minimum.
+
+Theorems~\ref{thm:main}--\ref{thm:diam} hold, with the same proofs, for every set of integers satisfying condition \eqref{star} of Lemma~\ref{lem:transl}, that is, for every set with a special translate (the statements about $m_i$ excepted).
+
+Theorem~\ref{thm:B} is proved in Section~\ref{sec:constr}. It is an explicit form of Heath-Brown's upper bounds; the constants in \cite[Theorem~1]{HB99} and in $\log\tau\ll R^3\log R$ are not specified there. The set is built one element at a time: the levels at the primes $p\le2R$ are prescribed in advance (Lemma~\ref{lem:insert}), and the conditions at the larger primes are met by a lower-bound sieve whose weight is the square of a Charlier polynomial (Lemmas~\ref{lem:charlier} and~\ref{lem:sieve}). So the constant in $\min\log\Delta\asymp R\log R$ lies between $\frac13$ and $2$. Under the $abc$ conjecture it is at least $\frac38$, and under a hypothesis on the sieve step, supported by computations, the construction gives $\frac12$, and $\frac1{12}$ in place of $\frac56$ (Remark~\ref{rem:constr}).
+
+Section~\ref{sec:limits} shows that the order $R^2$ is the limit of the method. The lower bounds for $\tau$ and the $\mu_i$ in Theorems~\ref{thm:main}--\ref{thm:two} use only three facts: the differences are $\ge1$, $\log|d_i-d_j|$ is the total weight $\log p$ of the prime-power levels containing both $i$ and $j$, and the levels of the prime $2$ form a chain. They therefore hold verbatim in a model with real points and arbitrary positive weights (Proposition~\ref{prop:model}), and this model has instances of total weight at most $1.165\,R^2+O(R\log R)$ (Theorem~\ref{thm:barrier}). The same is true if the level structure at every prime $p<R$ is prescribed: there are instances of total weight at most $3.43\,R^2+O(R\log R)$ which contain, for every prime $p<R$, a chain of levels of weight $\log p$ with the sizes $R-l(p-1)$ of Lemma~\ref{lem:vp} (Theorem~\ref{thm:barrier2}), and such chains are the level structures at the primes $p<R$ of sets satisfying \eqref{star} (Proposition~\ref{prop:free}). This covers Theorem~\ref{thm:diam} and Proposition~\ref{prop:C} as well. So a proof of $\log\tau\gg R^{2+\delta}$ must use Diophantine information beyond positivity and the counting of levels, namely that the levels of the primes $p\ge R$ have weights $\log p$ with distinct primes $p$. Counting solutions of unit equations does not provide it (Remark~\ref{rem:model}(4)).
+
+These instances order the elements differently at different primes. When this does not happen the method gives more. Call a set \emph{aligned} if the levels of all primes $p\le R/\log R$ are initial segments of one ordering of its elements. Every aligned set has $\log\tau\ge(\frac1{\pi^2}-o(1))R^2\log R$ and $\log\Delta\ge(0.3644-o(1))R\log R$ (Corollary~\ref{cor:aligned}). The sets $S_R$ of Theorem~\ref{thm:B} are aligned, and $\log\tau(S_R)\ge(\frac1{300}-o(1))R^3\log R$: for them the order $R^3\log R$ is exact (Corollary~\ref{cor:Bexact}). Conversely, a construction with $\log\tau=o(R^2\log R)$ must be non-aligned. These are statements about a subclass, not about all special sets.
+
+In the other direction, Proposition~\ref{prop:upper} gives $\log\tau\le\binom R2(\log\Delta-\delta_R)+\pi(R-1)\log\Delta$, where $\delta_R\sim\frac13R\log R$ is the lower bound for $\log\Delta$ behind Theorem~\ref{thm:diam}: a family of sets attaining the constant $\frac13$ of Theorem~\ref{thm:diam} would have $\log\tau=o(R^3\log R)$. Proposition~\ref{prop:sumset} excludes constructions by translates.
+
+Section~\ref{sec:app} records the consequences for the applications. Section~\ref{sec:comp} reports computations.
+
+\begin{remark}
+Lemma~\ref{lem:vp} below alone gives $\log\tau\ge\sum_{p<R}(\lceil (R-1)/(p-1)\rceil-1)\log p\sim R\log R$, which is of the same order as Heath-Brown's lower bound (\cite[Theorem~4]{HB87}, as quoted in \cite[(1)]{HB99}). The new input in Theorem~\ref{thm:main} is the interaction of the $2$-adic chain with the archimedean size of the differences, captured by logarithmic energy.
+\end{remark}
+
+\section{Arithmetic structure of special sets}
+
+For a prime $p$ we write $v_p$ for the $p$-adic valuation.
+
+\begin{lemma}[Valuation form]\label{lem:val}
+A set $S$ of positive integers is special if and only if, for every prime $p$ and every $k\ge0$, the elements $m\in S$ with $v_p(m)=k$ have pairwise distinct residues $m/p^k \bmod p$. In particular the numbers $v_2(m)$, $m\in S$, are pairwise distinct.
+\end{lemma}
+
+\begin{proof}
+For $x<y$ we always have $\gcd(x,y)\mid y-x$. So $y-x=\gcd(x,y)$ holds if and only if $v_p(y-x)=\min(v_p(x),v_p(y))$ for every prime $p$. This is automatic when $v_p(x)\ne v_p(y)$. When $v_p(x)=v_p(y)=k$ it holds if and only if $x/p^k\not\equiv y/p^k\pmod p$. For $p=2$ the units are all $\equiv1\pmod 2$, so two elements cannot share a $2$-adic valuation.
+\end{proof}
+
+\begin{lemma}[Translation criterion]\label{lem:transl}
+Let $D$ be a finite set of integers. There is an integer $N$ with $N+D$ special and $N+\min D\ge1$ if and only if
+\begin{equation*}
+\begin{array}{c}\text{for every prime power } q=p^l\ (l\ge1),\ \text{at most one residue class}\\ \text{mod } q \text{ contains two or more elements of } D.\end{array} \tag{$\ast$}\label{star}
+\end{equation*}
+In that case $N$ is unique modulo $\tau(D)$, so the special translates are exactly $N_0+D+\tau(D)\mathbb{Z}_{\ge0}$ with $1\le N_0+\min D\le\tau(D)$. If $\min D=0$, every nonzero element of $D$ divides $\tau(D)$.
+\end{lemma}
+
+\begin{proof}
+Suppose $S=N+D$ is special, and let $x\ne y$ be elements of $S$ with $x\equiv y \pmod{p^l}$. Then $\min(v_p(x),v_p(y))=v_p(y-x)\ge l$, so $x\equiv y\equiv0\pmod{p^l}$. Hence only the residue class of $-N$ modulo $p^l$ can contain two elements of $D$. This proves \eqref{star}, and also shows that $N$ is forced modulo $p^{v_p(\tau(D))}$ for every $p$, hence unique modulo $\tau(D)$.
+
+Conversely, assume \eqref{star}. For a prime $p$ and $l\ge0$ let $C_{p,l}$ be the residue class mod $p^l$ containing at least two elements of $D$, if there is one. These classes are nested. The largest $l$ for which $C_{p,l}$ exists is $\max_{d\ne d'}v_p(d-d')=v_p(\tau(D))$. By the Chinese remainder theorem choose $N$ with $N\equiv -c_p\pmod{p^{v_p(\tau(D))}}$ for every $p\mid\tau(D)$, where $c_p$ is the residue defining $C_{p,v_p(\tau(D))}$. Then every element of $N+C_{p,l}$ is divisible by $p^l$ for $l\le v_p(\tau(D))$.
+
+Let $x\ne y$ in $N+D$, $p$ prime and $l=v_p(y-x)$. If $l\ge1$, then $x-N$ and $y-N$ lie in a common class mod $p^l$, which must be $C_{p,l}$; so $p^l$ divides $x$ and $y$. Moreover $x\not\equiv y\pmod{p^{l+1}}$, so $x$ and $y$ are not both divisible by $p^{l+1}$. Hence $\min(v_p(x),v_p(y))=l$. The same argument with $l=0$ covers primes $p\nmid y-x$. Thus $y-x=\gcd(x,y)$. Translating $N$ by a multiple of $\tau(D)$ gives $1\le N+\min D\le\tau(D)$. The last statement holds because each nonzero $d=d-0$ is a difference.
+\end{proof}
+
+Fix a set $D=\{d_1,\dots,d_R\}$ satisfying \eqref{star}. For each prime $p$ and $1\le l\le \mathrm{dep}_p:=v_p(\tau(D))$ let $C_{p,l}\subseteq\{1,\dots,R\}$ be the set of indices in the nontrivial class mod $p^l$, and put $C_{p,0}=\{1,\dots,R\}$. For $l>\mathrm{dep}_p$ put $C_{p,l}=\emptyset$. (In the proof of Lemma~\ref{lem:transl}, $C_{p,l}$ denoted a residue class; from now on it denotes the corresponding set of indices.) Define $\ell_p(i)=\max\{l\le\mathrm{dep}_p: i\in C_{p,l}\}$.
+
+\begin{lemma}[Level structure]\label{lem:levels}
+If $i\ne j$ and $p$ is a prime, then $v_p(d_i-d_j)=\min(\ell_p(i),\ell_p(j))$. Consequently
+\[
+\tau(D)=\prod_p p^{\mathrm{dep}_p},\qquad \mu_i:=\lcm_{j\ne i}|d_i-d_j|=\prod_p p^{\ell_p(i)},\qquad |d_i-d_j|=\gcd(\mu_i,\mu_j)\quad(i\ne j),
+\]
+and for $i\ne j$
+\begin{equation}\label{kernel}
+\log|d_i-d_j|=\sum_p\log p\sum_{l\ge1}\mathbf 1[i\in C_{p,l}]\,\mathbf 1[j\in C_{p,l}],\qquad
+\log\mu_i=\sum_p\log p\sum_{l\ge1}\mathbf 1[i\in C_{p,l}] .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $l\ge1$, $p^l\mid d_i-d_j$ holds if and only if $d_i,d_j$ lie in a common class mod $p^l$, that is, if and only if $i,j\in C_{p,l}$. This gives the first claim. For $\mu_i$ note that $\max_{j\ne i}\min(\ell_p(i),\ell_p(j))=\ell_p(i)$, because $C_{p,\ell_p(i)}$ contains some $j\ne i$. The formula for $|d_i-d_j|$ follows by comparing valuations.
+\end{proof}
+
+If $S=N+D$ is special as in Lemma~\ref{lem:transl}, then $m_j-m_i=d_j-d_i$, so $\tau(S)=\tau(D)$ and the numbers $\mu_i=\lcm_{j\ne i}|m_j-m_i|$ of Theorem~\ref{thm:main} coincide with those of Lemma~\ref{lem:levels}; moreover $\mu_i\mid\gcd(m_i,\tau)$ because $m_j-m_i=\gcd(m_i,m_j)$ divides $m_i$.
+
+\begin{lemma}\label{lem:vp}
+Let $D$ satisfy \eqref{star} with $|D|=R\ge2$. Then, for every prime $p$, $\mathrm{dep}_p=v_p(\tau(D))\ge\lceil (R-1)/(p-1)\rceil-1=\lfloor (R-2)/(p-1)\rfloor$, and $|C_{p,l}|\ge R-l(p-1)$ for $0\le l\le\mathrm{dep}_p$. Moreover, if $R\ge3$, the sizes $|C_{2,l}|$, $1\le l\le \mathrm{dep}_2$, decrease by at most one at each step, take every value in $\{2,\dots,R-1\}$, and $|C_{2,\mathrm{dep}_2}|=2$. In particular $\Delta(D)\ge 2^{R-2}$ (compare \cite[Theorem~2]{HB99}).
+\end{lemma}
+
+\begin{proof}
+Modulo $p^{l+1}$ the class $C_{p,l}$ splits into at most $p$ classes, of which at most one (namely $C_{p,l+1}$) has two or more elements. Hence $|C_{p,l+1}|\ge |C_{p,l}|-(p-1)$ for $l<\mathrm{dep}_p$, and so $|C_{p,l}|\ge R-l(p-1)$ by induction on $l$. At $l=\mathrm{dep}_p$ all elements of $C_{p,l}$ are in distinct classes mod $p^{l+1}$, so $|C_{p,\mathrm{dep}_p}|\le p$. Thus $R\le \mathrm{dep}_p(p-1)+p$, which is the first claim. For $p=2$, $|C_{2,1}|\ge R-1$ (possibly $=R$), the sizes drop by at most one per level (they may repeat), and the last size is exactly $2$. The two elements of $C_{2,\mathrm{dep}_2}$ (for $R=2$, the two elements of $D$) differ by a multiple of $2^{\mathrm{dep}_2}\ge 2^{R-2}$.\footnote{In the proof of \cite[Theorem~2]{HB99} this bound is written as $2^{R-1}$. The argument given there yields $2^{R-2}$. The special sets $\{1,2\}$ and $\{2,3,4\}$ have $\Delta=2^{R-2}$, and this value is attained for every $R\le7$ (Section~\ref{sec:comp}); for instance $132160+\{0,5,8,14,16,20,32\}$ is special, with $R=7$ and $\Delta=32$. The statement of \cite[Theorem~2]{HB99}, $\log\Delta\gg R$, is of course unaffected.}
+\end{proof}
+
+\section{The energy inequality and proof of Theorem \ref{thm:main}}\label{sec:energy}
+
+\begin{lemma}[Logarithmic energy]\label{lem:energy}
+Let $x_1,\dots,x_R\in\mathbb{R}$ be pairwise distinct, let $r_1,\dots,r_R>0$ satisfy $r_i+r_j\le|x_i-x_j|$ for all $i\ne j$, and let $v\in\mathbb{R}^R$ satisfy $\sum_iv_i=0$. Then
+\[
+\sum_{i\ne j}v_iv_j\log|x_i-x_j|\ \le\ \sum_i v_i^2\log\frac1{r_i} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\sigma_i$ be the normalised arc-length measure on the circle $\{z\in\mathbb{C}:|z-x_i|=r_i\}$. Its logarithmic potential is $U^{\sigma_i}(z)=\int\log\frac1{|z-w|}\,d\sigma_i(w)=\log\frac1{\max(|z-x_i|,r_i)}$. Hence the self-energy is $I(\sigma_i)=\log(1/r_i)$. Let $i\ne j$. Every $w$ on the $j$-th circle has $|w-x_i|\ge|x_i-x_j|-r_j\ge r_i$, so $U^{\sigma_i}(w)=-\log|w-x_i|$ there (this includes a point of contact of the two circles). Since $|x_i-x_j|>r_j$, the point $x_i$ lies outside the closed disc of radius $r_j$ about $x_j$, and the mean value property gives $I(\sigma_i,\sigma_j)=\int U^{\sigma_i}d\sigma_j=-\log|x_i-x_j|$. The signed measure $\nu=\sum_iv_i\sigma_i$ has compact support, total mass $0$ and finite energy (i.e. $\iint|\log|z-w||\,d|\nu|(z)\,d|\nu|(w)<\infty$, clear here), so its energy is non-negative \cite[Lemma~I.1.8]{ST}, \cite[Theorem~1.16]{Lan}:
+\[
+0\le I(\nu)=\sum_iv_i^2\log\frac1{r_i}-\sum_{i\ne j}v_iv_j\log|x_i-x_j| . \qedhere
+\]
+\end{proof}
+
+For a set $D=\{d_1,\dots,d_R\}$ of integers we call radii $r_1,\dots,r_R>0$ \emph{admissible} if $r_i+r_j\le|d_i-d_j|$ for all $i\ne j$. The radii $r_i=\frac12$ are always admissible. For $v\in\mathbb{R}^R$ and $C\subseteq\{1,\dots,R\}$ write $v(C)=\sum_{i\in C}v_i$.
+
+\begin{proposition}[Energy inequality]\label{prop:ineq}
+Let $D=\{d_1,\dots,d_R\}$ satisfy \eqref{star}, let $r_1,\dots,r_R$ be admissible radii, and let $v\in\mathbb{R}^R$ with $\sum v_i=0$. Then
+\[
+\sum_i v_i^2\log\frac{\mu_i}{r_i}\ \ge\ Q(v):=\sum_p\log p\sum_{l= 1}^{\mathrm{dep}_p}v(C_{p,l})^2 .
+\]
+In particular $\sum_iv_i^2\log(2\mu_i)\ge Q(v)$. If $S=\{m_1,\dots,m_R\}$ is special, the last inequality also holds with $\mu_i$ replaced by $m_i$ and $C_{p,l}$ replaced by $\{i: p^l\mid m_i\}$ (all $l\ge1$).
+\end{proposition}
+
+\begin{proof}
+Let $K=\sum_{p}\log p\sum_{l\ge1}\mathbf 1_{C_{p,l}}\mathbf 1_{C_{p,l}}^{\!\top}$. By \eqref{kernel}, $K_{ii}=\log\mu_i$ and $K_{ij}=\log|d_i-d_j|$. Thus
+\[
+Q(v)=v^{\!\top}Kv=\sum_iv_i^2\log\mu_i+\sum_{i\ne j}v_iv_j\log|d_i-d_j| ,
+\]
+and Lemma~\ref{lem:energy} bounds the last sum by $\sum v_i^2\log(1/r_i)$. For a special set use instead the kernel $\log\gcd(m_i,m_j)=\sum_p\log p\sum_{l\ge1}\mathbf 1[p^l\mid m_i]\,\mathbf 1[p^l\mid m_j]$, whose diagonal is $\log m_i$, together with $\gcd(m_i,m_j)=|m_i-m_j|$ for $i\ne j$ and $r_i=\frac12$.
+\end{proof}
+
+All terms of $Q(v)$ are non-negative. We keep only $p=2$, where Lemmas~\ref{lem:val} and \ref{lem:vp} force a chain. For $n\ge1$ put
+\begin{equation}\label{lambda}
+\lambda_n=\frac{\log 2}{4\sin^2(\pi/2n)}-\frac{2\log 2}{n}\ \ge\ \frac{\log 2}{\pi^2}\,n^2-\frac{2\log2}n .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Put $s_k=\sin(\pi k/R)$ for $0\le k\le R$, so $s_0=s_R=0$. A direct computation gives
+\begin{equation}\label{trig}
+\sum_{k=1}^{R-1}s_k^2=\frac R2,\qquad s_k-s_{k-1}=2\sin\frac{\pi}{2R}\cos\frac{\pi(2k-1)}{2R},\qquad \sum_{k=1}^R(s_k-s_{k-1})^2=2R\sin^2\frac{\pi}{2R}.
+\end{equation}
+
+\emph{The bound for $m_R$.} By Lemma~\ref{lem:val} we may order $S$ as $m_{(1)},\dots,m_{(R)}$ with $v_2(m_{(1)})>\dots>v_2(m_{(R)})$. For $1\le k\le R-1$ and $l=v_2(m_{(k)})\ge1$ we have $\{i:2^l\mid m_i\}=\{(1),\dots,(k)\}$. Let $v_{(k)}=s_k-s_{k-1}$; then $\sum v=0$ and the top-$k$ partial sum equals $s_k$. Proposition~\ref{prop:ineq} (special version, keeping only these levels at $p=2$) gives
+\[
+\log(2m_R)\cdot 2R\sin^2\frac{\pi}{2R}\ \ge\ \sum_iv_i^2\log(2m_i)\ \ge\ \log 2\sum_{k=1}^{R-1}s_k^2=\log2\cdot\frac R2 .
+\]
+This is the first inequality. The second follows from $\sin x\le x$.
+
+\emph{The bound for $\mu_i$ and $\tau$.} The set $D=S-m_1$ satisfies \eqref{star} by Lemma~\ref{lem:transl}. Order the indices by decreasing $\ell_2$, breaking ties arbitrarily. Since $C_{2,l}=\{i:\ell_2(i)\ge l\}$, the sets $C_{2,l}$ ($l\ge1$) are initial segments of this order, and by Lemma~\ref{lem:vp} they include initial segments of every length $k\in\{2,\dots,R-1\}$. Repeated or additional levels only add non-negative terms, which we discard. With the same $v$ as above and any admissible radii $r_i$,
+\[
+\max_i\log\frac{\mu_i}{r_i}\cdot2R\sin^2\frac{\pi}{2R}\ \ge\ \sum_iv_i^2\log\frac{\mu_i}{r_i}\ \ge\ \log2\sum_{k=2}^{R-1}s_k^2=\log 2\Bigl(\frac R2-\sin^2\frac\pi R\Bigr).
+\]
+Since $\sin^2(\pi/R)\le4\sin^2(\pi/2R)$, we get, for every set $D$ with $R\ge2$ elements satisfying \eqref{star} and all admissible radii,
+\begin{equation}\label{maxmu}
+\max_i\log\frac{\mu_i}{r_i}\ \ge\ \lambda_R .
+\end{equation}
+With $r_i=\frac12$ and $\mu_i\mid\tau$ this is the second inequality of the theorem.
+
+\emph{The summed bounds.} Keep the same order and let now $v_{(k)}=1$ for $k\le\lfloor R/2\rfloor$, $v_{(k)}=-1$ for $k>\lceil R/2\rceil$, and $v=0$ at the middle index when $R$ is odd. Then $\sum v=0$, $v_i^2\le1$, and the partial sum over the first $k$ indices is $\min(k,R-k)$. Since $\log(2\mu_i)>0$, Proposition~\ref{prop:ineq} gives
+\[
+A+R\log2\ \ge\ \sum_iv_i^2\log(2\mu_i)\ \ge\ \log2\Bigl(\sum_{k=1}^{R-1}\min(k,R-k)^2-1\Bigr),
+\]
+where $A=\sum_i\log\mu_i$ and the $-1$ accounts for the segment $k=1$, which need not be a level set. The sum equals $(R^3+2R)/12$ for even $R$ and $(R^3-R)/12$ for odd $R$. For the $m_i$ all segments $k=1,\dots,R-1$ occur, as in the first part, so the $-1$ is not needed.
+\end{proof}
+
+\begin{remark}
+Only the prime $2$ was used. The odd primes contribute non-negative terms. Exploiting them would require their level structures to be aligned with the $2$-adic chain, and nothing forces that (Proposition~\ref{prop:free}); when they are aligned, the same argument gives $\log\tau\gg R^2\log R$ (Theorem~\ref{thm:aligned}). Section~\ref{sec:limits} shows that the order $R^2$ is the limit of the method, in a precise sense; it need not be the truth. Within the $2$-adic argument the two test vectors are the natural ones: the sine vector maximises $\sum_ks_k^2/\sum_k(s_k-s_{k-1})^2$, and for the summed bound $|v_i|\le1$ forces partial sums of modulus at most $\min(k,R-k)$.
+\end{remark}
+
+\section{The \texorpdfstring{$\tau$}{tau}--diameter trade-off}\label{sec:tradeoff}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tradeoff}]
+Index the levels by $\kappa=(p,l)$ with $1\le l\le\mathrm{dep}_p$, and give level $\kappa$ the weight $w_\kappa=\log p$ and the size $n_\kappa=|C_{p,l}|$. By Lemma~\ref{lem:levels},
+\[
+\sum_\kappa w_\kappa=\log\tau,\qquad \sum_\kappa w_\kappa n_\kappa=\sum_i\sum_p\ell_p(i)\log p=A,
+\]
+\[
+\sum_\kappa w_\kappa n_\kappa^2=\sum_\kappa w_\kappa n_\kappa+2\sum_{i<j}\sum_\kappa w_\kappa\mathbf 1[i,j\in C_\kappa]=A+2\mathcal L .
+\]
+By Cauchy--Schwarz, $A^2\le \log\tau\,(A+2\mathcal L)$; note $A>0$ for $R\ge3$. Since every difference is at most $\Delta$, we have $2\mathcal L\le R(R-1)\log\Delta$.
+
+For the asymptotic form, write $H=R(R-1)\log\Delta$. If $A\ge H$, then $\log\tau\ge A/2$. Otherwise $\log\tau\ge A^2/(2H)$. Now insert $A\ge(c_1-o(1))R^3$ from Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{remark}
+With the sine vector of the first part of the proof of Theorem~\ref{thm:main} one only gets $A\ge(c_0-o(1))R^3$ with $c_0=\log2/(2\pi^2)$. The constant $c_1=\log 2/12$ gains the factor $\pi^2/6\approx1.64$ in the branch $R^3$ of Theorem~\ref{thm:tradeoff} and $(\pi^2/6)^2\approx2.71$ in the branch $R^4/\log\Delta$.
+
+On the sets of Section~\ref{sec:comp} (the sets of Table~\ref{tab:min}) the ratio $\frac{A^2}{A+2\mathcal L}/\log\tau$ equals $1.00$, $0.97$, $0.91$, $0.89$, $0.94$, $0.86$, $0.81$, $0.78$ for $R=3,\dots,10$. So for these sets the Cauchy--Schwarz step loses a moderate factor; the main loss is in the lower bound for $A$.
+\end{remark}
+
+\section{The distribution of the \texorpdfstring{$\mu_i$}{mu} and the constant 2}\label{sec:two}
+
+In this section $D=\{d_1,\dots,d_R\}$ satisfies \eqref{star}, $T=\log\tau(D)$, $\Delta=\Delta(D)$, $t_i=\log\mu_i$, and $\mu_{(1)}\ge\mu_{(2)}\ge\dots\ge\mu_{(R)}$ are the numbers $\mu_i$ in decreasing order. Every subset $J\subseteq D$ satisfies \eqref{star}, and the numbers $\mu_i^J=\lcm_{j\in J,\,j\ne i}|d_i-d_j|$ ($i\in J$) divide $\mu_i$. Recall $\lambda_n$ from \eqref{lambda}; note $\lambda_1,\lambda_2<0$.
+
+\begin{lemma}[Distribution of the $\mu_i$]\label{lem:dist}
+For $1\le k\le R$,
+\[
+\textup{(a)}\ \ \log(2\mu_{(k)})\ \ge\ \lambda_{R-k+1},\qquad\qquad
+\textup{(b)}\ \ \log\frac{2\tau}{\mu_{(k)}}\ \ge\ \lambda_k ,
+\]
+and \textup{(c)} $\mu_i\ge\Delta/2$ for every $i$.
+\end{lemma}
+
+\begin{proof}
+If the subset $J$ used below has at most two elements, the claims are trivial, because $\lambda_1,\lambda_2<0$ while $2\mu_i\ge2$ and $2\tau/\mu_i\ge2$.
+
+(a) Let $J$ consist of the $R-k+1$ elements with the smallest $\mu$. By \eqref{maxmu} for $J$ with radii $\frac12$, some $i\in J$ has $\log(2\mu_i^J)\ge\lambda_{R-k+1}$, and $\mu_i^J\le\mu_i\le\mu_{(k)}$.
+
+(b) Let $J$ consist of the $k$ elements with the largest $\mu$, so that $\min_{i\in J}\mu_i=\mu_{(k)}$, and put $r_i=\mu_i\mu_{(k)}/(2\tau)$ for $i\in J$. For $i\ne j$ in $J$, by Lemma~\ref{lem:levels} and $\lcm(\mu_i,\mu_j)\mid\tau$,
+\[
+r_i+r_j\ \le\ \frac{\max(\mu_i,\mu_j)\,\mu_{(k)}}{\tau}\ \le\ \frac{\mu_i\mu_j}{\tau}\ \le\ \frac{\mu_i\mu_j}{\lcm(\mu_i,\mu_j)}=\gcd(\mu_i,\mu_j)=|d_i-d_j| .
+\]
+So these radii are admissible for $J$, and \eqref{maxmu} gives some $i\in J$ with $\lambda_k\le\log(\mu_i^J/r_i)\le\log(\mu_i/r_i)=\log(2\tau/\mu_{(k)})$.
+
+(c) One of the two extreme points of $D$ is at distance at least $\Delta/2$ from $d_i$, and this distance divides $\mu_i$.
+\end{proof}
+
+\begin{corollary}\label{cor:Bprime}
+For every set $D$ with $R\ge2$ elements satisfying \eqref{star},
+\[
+\log\tau(D)\ \ge\ \log\Delta(D)+\lambda_R-2\log2\qquad\text{and}\qquad \log\tau(D)\ \ge\ \lambda_R+\tfrac12\lambda_{R-1}-2\log 2 .
+\]
+\end{corollary}
+
+\begin{proof}
+The first bound is Lemma~\ref{lem:dist}(b) with $k=R$ together with (c). For the second we may assume $R\ge3$. Let $i_1,i_2$ be the indices with the two largest $\mu$. By Lemma~\ref{lem:levels} and Lemma~\ref{lem:dist}(a),
+$\Delta\ge|d_{i_1}-d_{i_2}|=\gcd(\mu_{(1)},\mu_{(2)})\ge\mu_{(1)}\mu_{(2)}/\tau\ge e^{\lambda_R+\lambda_{R-1}}/(4\tau)$, while $\Delta\le4\tau e^{-\lambda_R}$ by the first bound. Hence $16\tau^2\ge e^{2\lambda_R+\lambda_{R-1}}$.
+\end{proof}
+
+\begin{proposition}[Concentration]\label{prop:conc}
+Let $R\ge2$ and $M^*=\log(2\tau/\mu_{(R)})$; thus $M^*\le T-\log\Delta+2\log2$, and $M^*\le T$ if $R\ge4$. For every $v\in\mathbb{R}^R$ with $\sum_iv_i=0$,
+\[
+\textup{(i)}\ \ \Bigl(\sum_iv_it_i\Bigr)^2\le T\,Q(v),\qquad
+\textup{(ii)}\ \ Q(v)\le M^*\sum_iv_i^2,\qquad
+\textup{(iii)}\ \ \Bigl(\sum_iv_it_i\Bigr)^2\le TM^*\sum_iv_i^2 .
+\]
+In particular, with $\bar t=\frac1R\sum_it_i$, we have $\sum_i(t_i-\bar t)^2\le TM^*\le T\,(T-\log\Delta+2\log2)$.
+\end{proposition}
+
+\begin{proof}
+The bounds for $M^*$ follow from Lemma~\ref{lem:dist}(c) and $\Delta\ge2^{R-2}$ (Lemma~\ref{lem:vp}). (i) In the notation of the proof of Theorem~\ref{thm:tradeoff}, \eqref{kernel} gives $\sum_iv_it_i=\sum_\kappa w_\kappa v(C_\kappa)$, and $\sum_\kappa w_\kappa=T$; apply Cauchy--Schwarz. (This holds for all real $v$; with $v=(1,\dots,1)$ it is the first inequality of Theorem~\ref{thm:tradeoff}.) (ii) The radii $r_i=\mu_i\mu_{(R)}/(2\tau)$ are admissible by the proof of Lemma~\ref{lem:dist}(b) with $k=R$, and for them the left-hand side of Proposition~\ref{prop:ineq} is $M^*\sum_iv_i^2$. (iii) follows from (i) and (ii). Finally take $v_i=t_i-\bar t$, for which $\sum_iv_it_i=\sum_iv_i^2$.
+\end{proof}
+
+The new information is (ii): on the hyperplane $\sum_i v_i=0$ the quadratic form $Q$ has norm at most $M^*$, and $M^*\le T$ for $R\ge4$. A single level set with $n$ elements already contributes $n(R-n)/R$ times its weight to this norm, and the trivial bound is $TR/4$. So the positivity of the logarithmic energy forces cancellation between the levels.
+
+\begin{corollary}\label{cor:L1}
+Let $D$ satisfy \eqref{star} with $R\ge4$ elements, and let $1\le k\le R/2$. Then
+\[
+\log\tau(D)\ \ge\ \frac{2\,(\lambda_{R-k+1}-\log2)}{1+\sqrt{2/k}} .
+\]
+\end{corollary}
+
+\begin{proof}
+Put $\beta=\lambda_{R-k+1}-\log 2$; we may assume $\beta>0$. Let $U^+$ be the set of the $k$ indices with the largest $\mu$ and $U^-$ the set of the $k$ indices with the smallest $\mu$; they are disjoint. By Lemma~\ref{lem:dist}(a), $t_i\ge\log\mu_{(k)}\ge \beta$ for $i\in U^+$. By Lemma~\ref{lem:dist}(b), applied with $R-k+1$ in place of $k$, $t_i\le\log\mu_{(R-k+1)}\le T-\beta$ for $i\in U^-$. Let $v=(\mathbf 1_{U^+}-\mathbf 1_{U^-})/k$. Then $\sum_iv_i=0$, $\sum_iv_i^2=2/k$ and $\sum_iv_it_i\ge \beta-(T-\beta)=2\beta-T$. If $T\ge2\beta$ there is nothing to prove. Otherwise Proposition~\ref{prop:conc}(iii) with $M^*\le T$ gives $(2\beta-T)^2\le2T^2/k$, that is, $T(1+\sqrt{2/k})\ge2\beta$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+Let $D=S-m_1$. The second statement is contained in Proposition~\ref{prop:conc}. For the first, put $x=R^{-1/3}$, so that $x<\frac13$, and $k=\lceil R^{2/3}/2\rceil$. Then $1\le k\le R/2$, and $k<R^{2/3}/2+1$ gives $n=R-k+1>R(1-x/2)$, hence $n^2\ge R^2(1-x)$ and $n\ge2$. By \eqref{lambda},
+\[
+\beta:=\lambda_n-\log2\ \ge\ \frac{\log 2}{\pi^2}\,n^2-2\log2\ \ge\ \frac{\log2}{\pi^2}R^2(1-x)-2\log 2\ >\ 0 .
+\]
+Since $k\ge R^{2/3}/2$, we have $\sqrt{2/k}\le2x$, and so $(1+\sqrt{2/k})^{-1}\ge1-2x>0$. Corollary~\ref{cor:L1} gives
+\begin{align*}
+\log\tau\ \ge\ 2\beta\,(1-2x)\ &\ge\ \frac{2\log 2}{\pi^2}R^2(1-x)(1-2x)-4\log2\\
+&=\ \frac{2\log 2}{\pi^2}R^2(1-3x)+\frac{4\log2}{\pi^2}R^{4/3}-4\log2 ,
+\end{align*}
+and $R^{4/3}\ge\pi^2$.
+\end{proof}
+
+\begin{remark}\label{rem:two}
+(1) The mechanism is as follows. Theorem~\ref{thm:main} says that some $\mu_i$ is at least $e^{\lambda_R}/2$, and Lemma~\ref{lem:dist}(a) extends this to the $k$ largest $\mu_i$ with a small loss. Lemma~\ref{lem:dist}(b) is the dual statement for the cofactors $\tau/\mu_i$ of the $k$ smallest $\mu_i$. Proposition~\ref{prop:conc} shows that the $\mu_i$ cannot be spread out: the means of $\log\mu_i$ over the $k$ largest and over the $k$ smallest differ by at most $T\sqrt{2/k}$. So, up to this error, both bounds hold for the same $i$; and $\tau=\mu_i\cdot(\tau/\mu_i)$.
+
+(2) For small $R$ the bounds of Corollary~\ref{cor:Bprime} are better than Corollary~\ref{cor:L1}, although the second one has asymptotic constant $\frac32$ only. For $R=9$ the lower bounds for $\log\tau$ are: $4.90$ from Theorem~\ref{thm:main}; $4.06$ from Corollary~\ref{cor:L1}; $6.40$ from the second bound of Corollary~\ref{cor:Bprime}; $9.06$ from the first one with $\Delta\ge2^{R-2}$; the truth is $\log a(9)=22.37$ (Section~\ref{sec:comp}). Among these four bounds (Theorem~\ref{thm:main}; the first bound of Corollary~\ref{cor:Bprime} with $\Delta\ge2^{R-2}$; its second bound; Corollary~\ref{cor:L1} with the best $k$), the second bound of Corollary~\ref{cor:Bprime} is the best for $20\le R\le 920$, and Corollary~\ref{cor:L1} is the best from $R=921$ on. The explicit bound of Theorem~\ref{thm:two}, which comes from Corollary~\ref{cor:L1} with one particular $k$ and crude estimates, is weaker still for moderate $R$: it is not positive for $R\le27$, it exceeds the bound $\lambda_R-\log2$ of Theorem~\ref{thm:main} only from $R=216$ on, and the second bound of Corollary~\ref{cor:Bprime} only from $R=1722$ on. Its interest is the asymptotic constant $2$; for explicit values one should use Corollaries~\ref{cor:Bprime} and~\ref{cor:L1} directly.
+
+(3) A configuration with $\log\tau=(2+o(1))\lambda_R$, all $\log\mu_i$ close to $\lambda_R$ and $\log\Delta\le\lambda_R$ is consistent with all the inequalities of this section. We can neither construct nor exclude it.
+\end{remark}
+
+\section{The diameter}\label{sec:diam}
+
+For $R\ge2$ and a prime $p<R$ let $L_p=\lfloor(R-2)/(p-1)\rfloor$, and define
+\[
+V(R)=\sum_{p<R}\log p\sum_{l=1}^{L_p}\binom{R-l(p-1)}2,\qquad
+W(R)=\sum_{j=1}^{R-1}j\log\frac j{R-j},\qquad
+\delta_R=\frac{V(R)+W(R)}{\binom R2}.
+\]
+Pairing $j$ with $R-j$ shows $W(R)\ge0$; in fact $W(R)=(\frac12+o(1))R^2$.
+
+\begin{proposition}\label{prop:A}
+Let $D$ satisfy \eqref{star}, $|D|=R\ge2$, and $\mathcal L=\sum_{i<j}\log|d_i-d_j|$. Then
+\[
+\textup{(i)}\ \ \mathcal L\ \ge\ V(R),\qquad
+\textup{(ii)}\ \ \mathcal L\ \le\ \binom R2\log\Delta(D)-W(R),\qquad
+\textup{(iii)}\ \ \log\Delta(D)\ \ge\ \delta_R .
+\]
+Moreover $V(R)=(\frac16+o(1))R^3\log R$, so that $\delta_R\ge(\frac13-o(1))R\log R$.
+\end{proposition}
+
+\begin{proof}
+(i) By Lemma~\ref{lem:levels}, $\sum_{i<j}v_p(d_i-d_j)=\sum_{l\ge1}\binom{|C_{p,l}|}2$. By Lemma~\ref{lem:vp}, for $p<R$ the levels $1\le l\le L_p$ exist and $|C_{p,l}|\ge R-l(p-1)\ge2$. Multiply by $\log p$, sum over $p<R$, and discard all other levels.
+
+(ii) Let $d_1<\dots<d_R$ and $1\le k\le R-1$. Each gap $d_{t+1}-d_t$ is contained in at most $k$ of the intervals $[d_i,d_{i+k}]$, so $\sum_{i=1}^{R-k}(d_{i+k}-d_i)\le k\Delta$, and by the inequality of the arithmetic and geometric means $\prod_{i=1}^{R-k}(d_{i+k}-d_i)\le\bigl(k\Delta/(R-k)\bigr)^{R-k}$. Taking logarithms and summing over $k$ gives $\mathcal L\le\binom R2\log\Delta+\sum_k(R-k)\log\frac k{R-k}=\binom R2\log\Delta-W(R)$.
+
+(iii) follows from (i) and (ii).
+
+For the asymptotics let $f(x)=x(x-1)/2$, which is non-negative and increasing on $[1,\infty)$, and $n_l=R-l(p-1)$. Since $n_{L_p}\le p$, the intervals $[n_l-(p-1),n_l]$, $1\le l\le L_p$, cover $[1,R-p+1]$; on the part of each interval that lies in $[1,\infty)$ we have $f\le f(n_l)$. Hence
+\[
+(p-1)\sum_{l=1}^{L_p}f(n_l)\ \ge\ \int_1^{R-p+1}f(x)\,dx\ \ge\ \frac{(R-p+1)^3}6-\frac{(R-p+1)^2}4 .
+\]
+For $p\le R/\log R$ the right-hand side is $(1-o(1))R^3/6$, and $\sum_{p\le y}\log p/(p-1)=\log y+O(1)$. So $V(R)\ge(\frac16-o(1))R^3\log R$. In the other direction, $\sum_lf(n_l)\le\frac1{p-1}\int_0^Rx^2/2\,dx$ gives $V(R)\le\frac{R^3}6\sum_{p<R}\frac{\log p}{p-1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:diam}]
+Apply Proposition~\ref{prop:A} to $D=S-m_1$.
+\end{proof}
+
+\begin{remark}
+(1) For an arbitrary set of $R$ integers the product of the differences is divisible by $\prod_{k<R}k!$, which only gives $\mathcal L\ge(\frac12+o(1))R^2\log R$. Condition \eqref{star} forces the most unbalanced distribution in residue classes, and raises the $p$-adic valuation of this product from about $R^2/(2p)$ to about $R^3/(6p)$.
+
+(2) The convergence is slow: $V(R)/(\frac16R^3\log R)=0.46$, $0.65$, $0.75$, $0.80$ for $R=10$, $10^2$, $10^3$, $10^4$. The bound $\delta_R$ exceeds the bound $(R-2)\log 2$ of Lemma~\ref{lem:vp} from $R=23$ on ($\delta_{22}=13.859<20\log2=13.863$). The exact minimal diameters for $R\le9$ are given in Section~\ref{sec:comp}.
+
+(3) Any $t$ elements of $D$ form a set satisfying \eqref{star}. Hence an interval of length $X$ contains at most $(3+o(1))\log X/\log\log X$ elements of $D$.
+\end{remark}
+
+The forced levels can be removed from the trade-off. Let $b(R)=\prod_{p<R}p^{L_p}$, so that $b(R)\mid\tau(D)$ and $\log b(R)\ll R\log R$, and let $E(D)=\log\Delta(D)-\delta_R\ge0$ be the excess of the diameter.
+
+\begin{proposition}[Refined trade-off]\label{prop:C}
+Let $D$ satisfy \eqref{star}, $R\ge3$, and suppose $X:=A-R\log b(R)>0$. Then
+\[
+\log\tau(D)\ \ge\ \log b(R)+\frac{X^2}{X+2(\mathcal L-V(R))}\ \ge\ \log b(R)+\frac{X^2}{X+R(R-1)E(D)} .
+\]
+Consequently $\log\tau(D)\ge(1-o(1))\min\bigl(\frac{c_1}2R^3,\ \frac{c_1^2}2R^4/E(D)\bigr)$ with $c_1=\log2/12$.
+\end{proposition}
+
+\begin{proof}
+Let $F$ be the set of levels $(p,l)$ with $p<R$ and $1\le l\le L_p$, and $G$ the set of the remaining levels. In the notation of the proof of Theorem~\ref{thm:tradeoff}, $\sum_Fw_\kappa=\log b(R)$, $\sum_Fw_\kappa n_\kappa\le R\log b(R)$ and $\sum_Fw_\kappa n_\kappa(n_\kappa-1)\ge2V(R)$. Therefore $\sum_Gw_\kappa=\log\tau-\log b(R)$, $Y:=\sum_Gw_\kappa n_\kappa\ge X$, and $\sum_Gw_\kappa n_\kappa^2\le Y+2\mathcal L-2V(R)$. By Cauchy--Schwarz, $Y^2\le(\log\tau-\log b(R))(Y+2\mathcal L-2V(R))$. Since $x^2/(x+y)$ is increasing in $x>0$ for fixed $y\ge0$, we may replace $Y$ by $X$. The second inequality is Proposition~\ref{prop:A}(ii). For the asymptotic form use $A\ge(c_1-o(1))R^3$ and $R\log b(R)\ll R^2\log R$, and argue as for Theorem~\ref{thm:tradeoff}.
+\end{proof}
+
+Thus $\log\tau\le R^{3-\delta}$ forces $\log\Delta-\delta_R\gg R^{1+\delta}$, and sets whose diameter is within a factor $e^{O(R)}$ of $e^{\delta_R}$ have $\log\tau\gg R^3$. (On the sets of Section~\ref{sec:comp} the hypothesis $X>0$ of Proposition~\ref{prop:C} holds only for $R=7$ and $R=10$. There it gives $\log\tau\ge7.36$ and $\log\tau\ge15.4$, against $11.03$ and $27.2$ from Theorem~\ref{thm:tradeoff}; so the gain of Proposition~\ref{prop:C} is in the asymptotic range only.)
+
+Conversely, a small excess of the diameter gives an upper bound for $\tau$. Here and below $\pi(y)$ denotes the number of primes $p\le y$.
+
+\begin{proposition}[Upper bound through the diameter]\label{prop:upper}
+Let $D$ satisfy \eqref{star}, $|D|=R\ge2$. Then
+\[
+\log\tau(D)\ \le\ \mathcal L-V(R)+\pi(R-1)\log\Delta(D)\ \le\ \binom R2E(D)+\pi(R-1)\log\Delta(D) .
+\]
+\end{proposition}
+
+\begin{proof}
+We have $\log\tau=\sum_p\mathrm{dep}_p\log p$. For $p<R$, $p^{\mathrm{dep}_p}$ divides a difference, so $\mathrm{dep}_p\log p\le\log\Delta$. For $p\ge R$ we have $\mathrm{dep}_p\le\sum_{i<j}v_p(d_i-d_j)$, hence
+\[
+\sum_{p\ge R}\mathrm{dep}_p\log p\ \le\ \mathcal L-\sum_{p<R}\log p\sum_{i<j}v_p(d_i-d_j)\ \le\ \mathcal L-V(R)
+\]
+by the proof of Proposition~\ref{prop:A}(i). The second inequality of the proposition is Proposition~\ref{prop:A}(ii), because $V(R)+W(R)=\binom R2\delta_R$.
+\end{proof}
+
+\begin{corollary}\label{cor:upper}
+Let $D$ satisfy \eqref{star} with $R$ elements, and let $c_1=\log2/12=0.0577\ldots$\,. As $R\to\infty$:
+\begin{enumerate}
+\item[\textup{(i)}] $E(D)\ge(c_1-o(1))R$, that is, $\log\Delta(D)\ge\delta_R+(c_1-o(1))R$;
+\item[\textup{(ii)}] if $E(D)\le KR$ with a constant $K$, then $\bigl(\frac{c_1}2-o(1)\bigr)\min(1,c_1/K)\,R^3\le\log\tau(D)\le\bigl(\frac K2+o(1)\bigr)R^3$;
+\item[\textup{(iii)}] if $\log\Delta(D)\le(\kappa+o(1))R\log R$, then $\log\tau(D)\le\bigl(\frac\kappa2-\frac16+o(1)\bigr)R^3\log R$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Write $E=E(D)$ and $T=\log\tau(D)$. Since $\delta_R\ll R\log R$ (proof of Proposition~\ref{prop:A}) and $\pi(R-1)\ll R/\log R$, Proposition~\ref{prop:upper} gives
+\begin{equation}\label{upperasy}
+T\ \le\ \tfrac12R^2E\,(1+o(1))+O(R^2).
+\end{equation}
+With $\delta_R\ge(\frac13-o(1))R\log R$ this is (iii), and it is the upper bound in (ii); the lower bound in (ii) is the asymptotic form of Proposition~\ref{prop:C}. For (i), Proposition~\ref{prop:C} gives $T\ge X^2/(X+R^2E)$ with $X=(c_1-o(1))R^3$. Put $u=R^2E/X$. By \eqref{upperasy}, $X^2\le(X+R^2E)\bigl(\frac12R^2E(1+o(1))+O(R^2)\bigr)$, that is, $1\le(1+u)\bigl(\frac u2(1+o(1))+o(1)\bigr)$. Since $(1+u)u/2$ is increasing and equals $1$ at $u=1$, we get $u\ge1-o(1)$.
+\end{proof}
+
+Part (iii) with \cite[Theorem~1]{HB99} gives back $\log\tau\ll R^3\log R$. The factor $\log R$ disappears if $\kappa=\frac13$, that is, if the bound of Theorem~\ref{thm:diam} is attained to first order; and $\log\tau\asymp R^3$ holds for all sets with $E(D)\ll R$. We do not know whether such sets exist (under the $abc$ conjecture they do not; see Remark~\ref{rem:constr}(4)), and we do not claim the converse implications: nothing proved here excludes sets with $\log\tau\ll R^3$ and $E(D)/R\to\infty$. Since $\mathcal L-V(R)\le\binom R2E(D)$, a set with $E(D)\ll R$ has $\mathcal L-V(R)\ll R^3$: the parts of the differences outside the forced levels have geometric mean $e^{O(R)}$, although $\Delta\ge R^{(1/3-o(1))R}$.
+
+The differences of such a set would have to share many prime powers. The simplest way to share them, other than scaling, is to place copies of one set along another one. This is impossible.
+
+\begin{proposition}[No translates]\label{prop:sumset}
+Let $D$ satisfy \eqref{star} with $|D|\ge3$, and let $c\ne0$ be an integer. Then $D\cup(D+c)$ does not satisfy \eqref{star}. Consequently, no set containing a sumset $D_1+MD_2=\{d+Mb:d\in D_1,\ b\in D_2\}$ with $|D_1|\ge3$, $|D_2|\ge2$ and $M\ne0$ satisfies \eqref{star}.
+\end{proposition}
+
+\begin{proof}
+Let $k=\mathrm{dep}_2\ge1$ and $C_{2,k}=\{d,d'\}$ (Lemma~\ref{lem:vp}; we identify indices and elements). The elements of $D$ are pairwise incongruent modulo $2^{k+1}$. If $2^{k+1}\mid c$, the classes of $d$ and of $d'$ modulo $2^{k+1}$ are different and contain $\{d,d+c\}$ and $\{d',d'+c\}$. If $2^k\nmid c$, then $\{d,d'\}$ and $\{d+c,d'+c\}$ lie in two different classes modulo $2^k$. If $v_2(c)=k$, let $e\in D\setminus\{d,d'\}$; then $e\not\equiv d\pmod{2^k}$, and $\{e,e+c\}$, $\{d,d'\}$ lie in two different classes modulo $2^k$. In each case two classes modulo a power of $2$ contain two distinct elements of $D\cup(D+c)$. For the last statement we may assume that $D_1$ satisfies \eqref{star}, which is inherited by subsets; apply the first part to $D=D_1+Mb$ and $c=M(b'-b)$ with $b\ne b'$ in $D_2$.
+\end{proof}
+
+So a set satisfying \eqref{star} has no additive product structure, and a recursive construction of a set with $R_1R_2$ elements from sets with $R_1$ and $R_2$ elements cannot be of the form $D_1+MD_2$.
+
+\section{Constructions}\label{sec:constr}
+
+We prove Theorem~\ref{thm:B}. A set satisfying \eqref{star} is built one element at a time. At the primes $p\le2R$ the new element only has to lie in one residue class; at the larger primes it has to avoid the classes of the old elements, a sieve problem of dimension about $R$. We use only the estimates of Chebyshev and Mertens: $\theta(x)=\sum_{p\le x}\log p\ll x$, $\sum_{p\le y}\log p/(p-1)\le\log y+O(1)$, and, for absolute constants $C_3,C_5$ and sums over primes $q$,
+\begin{equation}\label{mertens}
+\sum_{u<q\le v}\frac1q\le\log\frac{\log v}{\log u}+\frac{C_3}{\log u}\quad(2\le u\le v),\qquad \sum_{q>y}\frac1{q^2}\le\frac{C_5}{y\log y}\quad(y\ge2).
+\end{equation}
+
+\subsection*{Plans}
+Let $p$ be a prime and $R\ge2$. A \emph{$p$-plan} is a map $\ell\colon\{1,\dots,R\}\to\mathbb{Z}_{\ge0}$ such that, with $\lambda^*=\max\ell$, at most $p-1$ indices have $\ell(i)=\lambda$ for each $\lambda<\lambda^*$, and at most $p$ indices have $\ell(i)=\lambda^*$. Integers $d_i$ ($i\in I$) \emph{realise} the plan if $v_p(d_i-d_j)=\min(\ell(i),\ell(j))$ for all $i\ne j$ in $I$.
+
+\begin{lemma}[Insertion]\label{lem:insert}
+Let $\ell$ be a $p$-plan and let $(d_j)_{j\in I}$ realise it.
+
+\textup{(a)} The $d_j$ are pairwise distinct, and for every $\lambda\ge1$ at most one residue class modulo $p^\lambda$ contains two of them.
+
+\textup{(b)} Let $k\notin I$ and $m=\min\bigl(\ell(k),\max_{j\in I}\ell(j)\bigr)$ \textup{(}$m=0$ if $I=\emptyset$\textup{)}. There is a residue class $r$ modulo $p^{m+1}$ such that, for every integer $x\equiv r\pmod{p^{m+1}}$, the family $(d_j)_{j\in I}$ together with $d_k=x$ realises $\ell$.
+\end{lemma}
+
+\begin{proof}
+(a) $p^\lambda\mid d_i-d_j$ holds if and only if $\ell(i),\ell(j)\ge\lambda$. So the indices with $\ell(i)\ge\lambda$ form one class modulo $p^\lambda$, and every other index is alone in its class.
+
+(b) We may assume $I\ne\emptyset$. Let $J=\{j\in I:\ell(j)\ge\ell(k)\}$. Suppose first $J\ne\emptyset$, so that $m=\ell(k)$. The $d_j$, $j\in J$, are pairwise congruent modulo $p^m$. Those with $\ell(j)=m$ lie in pairwise different classes modulo $p^{m+1}$, and those with $\ell(j)>m$ lie in one further class. By the definition of a plan, at most $p-1$ classes are occupied in this way: if $m<\lambda^*$ there are at most $p-2$ indices $j\ne k$ with $\ell(j)=m$, and if $m=\lambda^*$ there are at most $p-1$ and none with $\ell(j)>m$. Choose $r$ in the common class modulo $p^m$ and in a free class modulo $p^{m+1}$. For $x\equiv r$ we get $v_p(x-d_j)=m=\min(\ell(k),\ell(j))$ for $j\in J$; and for $j\in I\setminus J$ and any $j'\in J$, $v_p(d_j-d_{j'})=\ell(j)<m\le v_p(x-d_{j'})$, so $v_p(x-d_j)=\ell(j)$. If $J=\emptyset$, then $m=\max_{j\in I}\ell(j)<\lambda^*$, and the set $A$ of the $j\in I$ with $\ell(j)=m$ has at most $p-1$ elements. The $d_j$, $j\in A$, are congruent modulo $p^m$ and lie in $|A|$ different classes modulo $p^{m+1}$. Choose $r$ in their class modulo $p^m$ and in a free class modulo $p^{m+1}$, and conclude in the same way.
+\end{proof}
+
+For $R\le p$ the map $\ell=0$ is a $p$-plan; it is realised by integers that are pairwise incongruent modulo $p$. For $p<R$ recall $L_p=\lfloor(R-2)/(p-1)\rfloor\ge1$. The \emph{sorted plan} is $\ell_p(k)=\min\bigl(L_p,\lfloor(R-k)/(p-1)\rfloor\bigr)$, $1\le k\le R$.
+
+\begin{lemma}\label{lem:sorted}
+For $p<R$ the sorted plan is a $p$-plan, it is non-increasing in $k$, and its load $h(k):=\sum_{p<R}\ell_p(k)\log p$ satisfies $h(k)\le(R-k)(\log R+O(1))$ for $1\le k\le R$.
+\end{lemma}
+
+\begin{proof}
+For $1\le\lambda\le L_p$ we have $\ell_p(k)\ge\lambda$ if and only if $k\le R-\lambda(p-1)$. So exactly $p-1$ indices have depth $\lambda$ for each $\lambda<L_p$, and $R-L_p(p-1)\in[2,p]$ indices have depth $L_p$. Moreover $\ell_p(k)\le(R-k)/(p-1)$, and $\ell_p(k)=0$ unless $p\le R-k+1$; hence $h(k)\le(R-k)\sum_{p\le R-k+1}\log p/(p-1)$.
+\end{proof}
+
+\subsection*{A lower-bound sieve weight}
+For every real polynomial $\phi$ with $\phi(0)=1$ and every integer $n\ge0$,
+\begin{equation}\label{weight}
+(1-n)\,\phi(n)^2\ \le\ \mathbf 1[n=0]\ \le\ \phi(n)^2 .
+\end{equation}
+If $n$ counts the sieving conditions violated by an integer, the left-hand side has positive mean only if $\phi$ is small on the bulk of the distribution of $n$, which is nearly a Poisson distribution. We take for $\phi$ a Charlier polynomial, an orthogonal polynomial of that distribution. For real $\sigma>0$ and an integer $N\ge0$ put, with binomial coefficients as polynomials in $x$,
+\[
+C_N(x)=\sum_{k=0}^N\binom Nk k!\,\Bigl(-\frac1\sigma\Bigr)^k\binom xk,\qquad E_N(\sigma)=\sum_{i=0}^N\frac{\sigma^i}{i!},\qquad \phi(n)=\phi_{\sigma,N}(n)=\frac{C_N(n-1)}{C_N(-1)} .
+\]
+
+\begin{lemma}[Charlier weight]\label{lem:charlier}
+\textup{(i)} $C_N(-1)=N!\,\sigma^{-N}E_N(\sigma)>0$; thus $\phi$ is defined and $\phi(0)=1$.
+
+\textup{(ii)} $\displaystyle\delta(\sigma,N):=\sum_{n\ge1}n\,\phi(n)^2\frac{\sigma^n}{n!}=\sigma e^\sigma\,\frac{\sigma^N}{N!}\,E_N(\sigma)^{-2}$.
+
+\textup{(iii)} If $0<\eta\le1$ and $N\ge(1+\eta)\sigma+1/(2\eta)$, then $\delta(\sigma,N)\le4\sigma e^{-g(\eta)N}$, where $g(\eta)=\log(1+\eta)-\eta/(1+\eta)>0$.
+
+\textup{(iv)} $\phi(n)=\sum_{l=0}^N\beta_l\binom nl$ with $|\beta_l|\le1$.
+
+\textup{(v)} Let finitely many independent events have probabilities $x_a<1$, let $n$ be the number of those that occur and $P_0=\prod_a(1-x_a)$, and suppose $\sigma\ge\sum_ax_a/(1-x_a)$. Then $P_0\le\mathbb E[\phi(n)^2]\le P_0(1+\delta)$ and $\mathbb E[n\,\phi(n)^2]\le P_0\,\delta$, where $\delta=\delta(\sigma,N)$.
+\end{lemma}
+
+\begin{proof}
+(i) Since $\binom{-1}k=(-1)^k$, $C_N(-1)=\sum_kN!/((N-k)!\,\sigma^k)$.
+
+(ii) For an integer $x\ge0$, $C_N(x)$ is the coefficient of $w^N/N!$ in $e^w(1-w/\sigma)^x$. Hence $G(w,x)=\sum_NC_N(x)w^N/N!$ satisfies $\sum_{x\ge0}G(w,x)G(v,x)\sigma^x/x!=e^{w+v}\exp\bigl(\sigma(1-w/\sigma)(1-v/\sigma)\bigr)=e^\sigma e^{wv/\sigma}$, all series being absolutely convergent. Comparing the coefficients of $w^Nv^N$ gives $\sum_{x\ge0}C_N(x)^2\sigma^x/x!=e^\sigma N!/\sigma^N$. Now $\sum_{n\ge1}n\phi(n)^2\sigma^n/n!=\sigma\sum_{x\ge0}\phi(x+1)^2\sigma^x/x!=\sigma\,C_N(-1)^{-2}e^\sigma N!/\sigma^N$; insert (i).
+
+(iii) We have $\eta\sigma+1/(2\eta)\ge\sqrt{2\sigma}$, so $N\ge\sigma+\sqrt{2\sigma}$. A Poisson variable of mean $\sigma$ has variance $\sigma$, and by Chebyshev's inequality it exceeds $N$ with probability at most $\frac12$; that is, $E_N(\sigma)\ge e^\sigma/2$. So $\delta\le4\sigma e^{-\sigma}\sigma^N/N!\le4\sigma e^{-\sigma}(e\sigma/N)^N=4\sigma\exp\bigl(N(1-1/u-\log u)\bigr)$ with $u=N/\sigma\ge1+\eta$, and $1-1/u-\log u$ is decreasing for $u\ge1$.
+
+(iv) From $\binom{n-1}k=\sum_{l\le k}(-1)^{k-l}\binom nl$ we get $C_N(n-1)=\sum_l(-1)^l\binom nl\sum_{k\ge l}\binom Nkk!\,\sigma^{-k}$, and the inner sum lies between $0$ and $C_N(-1)$.
+
+(v) $\mathbb P(n=j)$ is $P_0$ times the $j$-th elementary symmetric function of the numbers $x_a/(1-x_a)$, hence at most $P_0\sigma^j/j!$. The claims follow from $\phi(0)=1$, $\phi(j)^2\le j\phi(j)^2$ for $j\ge1$, and the definition of $\delta$.
+\end{proof}
+
+Now let $\mathcal Q$ be a finite set of primes, and for each $q\in\mathcal Q$ let $B_q$ be a set of $\rho_q$ residue classes modulo $q$, where $1\le\rho_q\le q/2$. For an integer $t$ let $\mathrm{Bad}(t)=\{q\in\mathcal Q:t\bmod q\in B_q\}$. Let $\mathcal Q=\mathcal Q_1\sqcup\dots\sqcup\mathcal Q_J$ be a partition into blocks (empty blocks are allowed). For each block choose
+\[
+\sigma_i\ge\max\Bigl(1,\sum_{q\in\mathcal Q_i}\frac{\rho_q}{q-\rho_q}\Bigr),\qquad\text{an integer }N_i\ge1,\qquad y_i\ge\max\Bigl(N_i,\sum_{q\in\mathcal Q_i}\rho_q\Bigr),
+\]
+and put $\phi_i=\phi_{\sigma_i,N_i}$, $\delta_i=\delta(\sigma_i,N_i)$,
+\[
+P_0=\prod_{q\in\mathcal Q}\Bigl(1-\frac{\rho_q}q\Bigr),\qquad Y_i=(N_i+1)\Bigl(\frac{ey_i}{N_i}\Bigr)^{N_i},\qquad \mathcal Y=\Bigl(1+\sum_{i=1}^Jy_i\Bigr)\prod_{i=1}^JY_i^2 .
+\]
+
+\begin{lemma}[Block sieve]\label{lem:sieve}
+Suppose $\delta_i\le1/(8J)$ for all $i$, and let $\mathcal I$ be a set of $T$ consecutive integers. Then $P_0\ge\exp(-\sum_i\sigma_i)$, and \textup{(i)} the number of $t\in\mathcal I$ with $\mathrm{Bad}(t)=\emptyset$ is at least $\frac34TP_0-\mathcal Y$; \textup{(ii)} for every prime $q'\notin\mathcal Q$ and every residue class $c$ modulo $q'$, the number of $t\in\mathcal I$ with $\mathrm{Bad}(t)=\emptyset$ and $t\equiv c\pmod{q'}$ is at most $\frac54(T/q')P_0+\mathcal Y$.
+\end{lemma}
+
+\begin{proof}
+Let $n_i(t)=|\mathrm{Bad}(t)\cap\mathcal Q_i|$ and $n(t)=\sum_in_i(t)=|\mathrm{Bad}(t)|$, and put $\Lambda^+(t)=\prod_i\phi_i(n_i(t))^2$ and $\Lambda^-(t)=(1-n(t))\Lambda^+(t)$. Then $\Lambda^-(t)\le\mathbf 1[\mathrm{Bad}(t)=\emptyset]\le\Lambda^+(t)$, as in \eqref{weight}: both weights equal $1$ if $n(t)=0$, and otherwise $\Lambda^+\ge0\ge\Lambda^-$.
+
+For $A\subseteq\mathcal Q$ let $q_A=\prod_{q\in A}q$, $\rho_A=\prod_{q\in A}\rho_q$ and $\mathbf 1_A(t)=\mathbf 1[A\subseteq\mathrm{Bad}(t)]$. For a finite combination $f=\sum_s\lambda_s\mathbf 1_{A_s}$ put $\|f\|=\sum_s|\lambda_s|\rho_{A_s}$ and $m(f)=\sum_s\lambda_s\rho_{A_s}/q_{A_s}$. The integers $t$ with $A\subseteq\mathrm{Bad}(t)$ and $t\equiv c\pmod{q'}$ form $\rho_A$ classes modulo $q'q_A$, each of which contains $T/(q'q_A)+\vartheta$ elements of $\mathcal I$, with $|\vartheta|<1$. Therefore, also for $q'=1$,
+\begin{equation}\label{sieveerr}
+\Bigl|\sum_{t\in\mathcal I,\ t\equiv c\ (q')}f(t)-\frac T{q'}\,m(f)\Bigr|\ \le\ \|f\| .
+\end{equation}
+Combinations are multiplied by $\mathbf 1_A\mathbf 1_{A'}=\mathbf 1_{A\cup A'}$, and $\rho_{A\cup A'}\le\rho_A\rho_{A'}$ gives $\|fg\|\le\|f\|\,\|g\|$. By the Chinese remainder theorem, $m(f)$ is the mean of $f$ over a period $q_{\mathcal Q}$, and over a period the events $\{q\in\mathrm{Bad}(t)\}$, $q\in\mathcal Q$, are independent with probabilities $\rho_q/q$.
+
+\emph{Norms.} Since $\binom{n_i(t)}l=\sum_{A\subseteq\mathcal Q_i,\,|A|=l}\mathbf 1_A(t)$, Lemma~\ref{lem:charlier}(iv) gives $\phi_i(n_i)=\sum_{A\subseteq\mathcal Q_i}\beta_{|A|}\mathbf 1_A$, a combination of norm at most $\sum_{l\le N_i}y_i^l/l!\le(N_i+1)y_i^{N_i}/N_i!\le Y_i$ (the terms increase up to $l=N_i\le y_i$). Also $1-n=1-\sum_{q\in\mathcal Q}\mathbf 1_{\{q\}}$ has norm at most $1+\sum_iy_i$. Hence $\|\Lambda^+\|\le\mathcal Y$ and $\|\Lambda^-\|\le\mathcal Y$.
+
+\emph{Means.} By independence and Lemma~\ref{lem:charlier}(v) with the probabilities $\rho_q/q$, $q\in\mathcal Q_i$, we get $P_0\le m(\Lambda^+)=\prod_i\mathbb E[\phi_i(n_i)^2]\le P_0\prod_i(1+\delta_i)\le e^{1/8}P_0\le\frac54P_0$ and
+\[
+m(\Lambda^-)=m(\Lambda^+)-\sum_i\mathbb E\bigl[n_i\phi_i(n_i)^2\bigr]\prod_{l\ne i}\mathbb E\bigl[\phi_l(n_l)^2\bigr]\ \ge\ P_0\Bigl(1-e^{1/8}\sum_i\delta_i\Bigr)\ \ge\ \tfrac34P_0 .
+\]
+Now (i) and (ii) follow from \eqref{sieveerr}, applied to $\Lambda^-$ with $q'=1$ and to $\Lambda^+$. Finally $-\log(1-x)\le x/(1-x)$ gives the bound for $P_0$.
+\end{proof}
+
+\subsection*{The construction}
+
+\begin{proposition}\label{prop:B}
+For every $\varepsilon>0$ and every $R\ge R_0(\varepsilon)$ there is a set of $R$ integers satisfying \eqref{star} whose diameter $\Delta$ satisfies $\log\Delta\le(2+\varepsilon)R\log R$.
+\end{proposition}
+
+\begin{proof}
+Choose $\eta\in(0,1]$ and an integer $J\ge1$ with $c_0:=2(1+\eta)(1+1/J)\le2+\varepsilon/2$, let $R$ be large, and put $X=\exp((2+\varepsilon)R\log R)$ and $C_6=2+\frac54C_5$. We use the sorted plans for $p<R$ and the plans $\ell_p=0$ for $R\le p\le2R$. Let $z_0=2R$ and $z_i=R^{1+i/J}$ ($1\le i\le J$), and let $\mathcal P_i$ be the set of primes in $(z_{i-1},z_i]$. We construct $d_1=0,d_2,\dots,d_R$ such that $D_k=\{d_1,\dots,d_k\}$ has the following properties, where $\mathcal E_k$ is the set of primes $q>R^2$ dividing some difference of $D_k$:
+\begin{itemize}
+\item[(A)] $D_k$ realises the plans of all primes $p\le2R$, and it satisfies \eqref{star};
+\item[(B)] the elements of $D_k$ are pairwise incongruent modulo every prime $q\in(2R,R^2]$;
+\item[(C)] $\Sigma_k:=\sum_{q\in\mathcal E_k}1/q\le\sum_{j\le k}\bigl(C_6\,j/(R^2\log R)+R^{-3}\bigr)$; in particular $\Sigma_k\le C_6/\log R$;
+\item[(D)] $\Delta(D_k)\le X$.
+\end{itemize}
+$D_1$ has them. Let $2\le k\le R$ and suppose that $D_{k-1}$ has them.
+
+\emph{The progression.} By Lemma~\ref{lem:insert}(b) and the Chinese remainder theorem there is a residue class $r$ modulo $M_k=\prod_{p<R}p^{\ell_p(k)+1}\prod_{R\le p\le2R}p$, all of whose elements realise the plans together with $D_{k-1}$ (the sorted plans are non-increasing, so $m=\ell_p(k)$ in the lemma). By Lemma~\ref{lem:sorted}, $\log M_k\le\theta(2R)+h(k)\le(R-k)\log R+O(R)$. Let $r_0$ be the least element of this class with $r_0\ge\min D_{k-1}$, and $x_t=r_0+M_kt$.
+
+\emph{The sieve problem.} Let $\mathcal Q=\mathcal P_1\cup\dots\cup\mathcal P_J\cup\mathcal E_{k-1}$, with the blocks $\mathcal Q_i=\mathcal P_i$ ($i\le J$) and $\mathcal Q_{J+1}=\mathcal E_{k-1}$, and $B_q=\{(d_j-r_0)M_k^{-1}\bmod q:j<k\}$. Thus $\mathrm{Bad}(t)=\emptyset$ if and only if $x_t\not\equiv d_j\pmod q$ for all $j<k$ and all $q\in\mathcal Q$. For $q\in\mathcal P_i$ we have $\rho_q=k-1<q/2$ by (B), and for $q\in\mathcal E_{k-1}$, $1\le\rho_q\le k-1<q/2$.
+
+\emph{Claim: if $\mathrm{Bad}(t)=\emptyset$, then $D_{k-1}\cup\{x_t\}$ has \textup{(A)} and \textup{(B)}.} At the primes $p\le2R$ this is Lemma~\ref{lem:insert}. Let $q>2R$ be a prime and $\lambda\ge1$. If $q\in\mathcal Q$, then $x_t$ is alone in its class modulo $q^\lambda$, so the classes with two or more elements are those of $D_{k-1}$: at most one, and none if $q\le R^2$. If $q\notin\mathcal Q$, then $q>R^2$ and the elements of $D_{k-1}$ are pairwise incongruent modulo $q$, so only the class of $x_t$ can contain two elements.
+
+\emph{Parameters.} Let $i\le J$. For $q>2R$ we have $\rho_q/(q-\rho_q)\le k/(q-R)\le k(1/q+2R/q^2)$, so by \eqref{mertens} the sum of $\rho_q/(q-\rho_q)$ over $q\in\mathcal P_i$ is at most $k\bigl(\log\frac{J+i}{J+i-1}+(C_3+C_5)/\log R\bigr)$ (for $i=1$ note $\log z_1/\log2R\le1+1/J$). Let $\sigma_i$ be $1$ plus this bound. For the last block, $\rho_q/(q-\rho_q)\le2k/q$, and we take $\sigma_{J+1}=1+2k\Sigma_{k-1}\le1+2C_6R/\log R$. Put $N_i=\lceil(1+\eta)\sigma_i+(\log R)^2\rceil$ for $i\le J+1$, $y_i=Rz_i$ for $i\le J$, and $y_{J+1}=R^4$. These choices are admissible: $\sum_{\mathcal P_i}\rho_q\le Rz_i$ and $N_i\le Rz_i$; and every $q\in\mathcal E_{k-1}$ divides the product of the differences of $D_{k-1}$, so $|\mathcal E_{k-1}|\le\binom R2\log X/\log R^2\le R^3$ by (D), and $\sum_{\mathcal E_{k-1}}\rho_q\le R^4$. By Lemma~\ref{lem:charlier}(iii), $\delta_i\le4\sigma_i\exp(-g(\eta)(\log R)^2)\le1/(8(J+1))$. So Lemma~\ref{lem:sieve} applies, with $J+1$ blocks.
+
+\emph{The size of $\mathcal Y$ and $P_0$.} Since $N\log(R/N)\le R/e$ for $N>0$, we have $\log Y_i\le N_i\log z_i+N_i+R/e+\log(N_i+1)$ for $i\le J$, and $N_i\log z_i\le\bigl((1+\eta)\sigma_i+(\log R)^2+1\bigr)(1+i/J)\log R$. Now $\sum_{i\le J}(1+\frac iJ)\log(1+\frac1{J+i-1})\le\frac1J\sum_{i\le J}\frac{J+i}{J+i-1}\le1+\frac1J$, so $\sum_{i\le J}\sigma_i(1+i/J)\le(1+1/J)k+O_J(1+R/\log R)$ and $\sum_{i\le J}2\log Y_i\le c_0k\log R+O_{J,\eta}(R)$. In the last block $N_{J+1}\ll R/\log R$, so $2\log Y_{J+1}\le2N_{J+1}(4\log R+1)+2\log(N_{J+1}+1)=O(R)$; this is where (C) is used. Since $1+\sum_iy_i\le2R^4$, we obtain
+\begin{equation}\label{Ybound}
+\log\mathcal Y\ \le\ c_0k\log R+O_{J,\eta}(R),\qquad -\log P_0\ \le\ \sum_i\sigma_i=O_J(R).
+\end{equation}
+
+\emph{The choice of the element.} Let $T=\lceil R^4\mathcal Y/P_0\rceil$. By Lemma~\ref{lem:sieve}(i) the set $G$ of the $t\in[1,T]$ with $\mathrm{Bad}(t)=\emptyset$ has $|G|\ge\frac34TP_0-\mathcal Y\ge\frac12TP_0$. For $t\in G$ let $w(t)$ be the sum of $1/q'$ over the primes $q'\in(R^2,R^5]$, $q'\notin\mathcal E_{k-1}$, that divide $\prod_{j<k}(x_t-d_j)$. For such a prime $q'$ and $j<k$ the condition $q'\mid x_t-d_j$ is one residue class of $t$ modulo $q'$, so by Lemma~\ref{lem:sieve}(ii) and \eqref{mertens}
+\[
+\sum_{t\in G}w(t)\ \le\ \sum_{R^2<q'\le R^5}\frac k{q'}\Bigl(\frac{5TP_0}{4q'}+\mathcal Y\Bigr)\ \le\ \frac{5C_5kTP_0}{8R^2\log R}+k\mathcal Y\log R\ \le\ \frac{C_6kTP_0}{2R^2\log R},
+\]
+because $\mathcal Y\le TP_0/R^4$. Hence some $t\in G$ has $w(t)\le C_6k/(R^2\log R)$, and we take $d_k=x_t$.
+
+\emph{The invariants.} (A) and (B) hold by the claim. For (D), $\min D_{k-1}<d_k\le\min D_{k-1}+M_k(T+1)$, so $\Delta(D_k)\le\max(\Delta(D_{k-1}),M_k(T+1))$, and by \eqref{Ybound}
+\[
+\log\bigl(M_k(T+1)\bigr)\ \le\ (R-k)\log R+c_0k\log R+O_{J,\eta}(R)\ \le\ c_0R\log R+O_{J,\eta}(R)\ \le\ \log X .
+\]
+For (C), the primes of $\mathcal E_k\setminus\mathcal E_{k-1}$ are primes $q'>R^2$ dividing some $d_k-d_j$. Those with $q'\le R^5$ contribute $w(t)$ to $\Sigma_k$. Each $|d_k-d_j|\le X$ has at most $\log X/\log R^5\le R$ prime factors $q'>R^5$, and these contribute at most $(k-1)R/R^5\le R^{-3}$. So $\Sigma_k\le\Sigma_{k-1}+C_6k/(R^2\log R)+R^{-3}$, and $\Sigma_R\le C_6(R+1)/(2R\log R)+R^{-2}\le C_6/\log R$. This closes the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+By Proposition~\ref{prop:B} there are sets $D_R$ of $R$ integers satisfying \eqref{star} with $\log\Delta(D_R)\le(2+o(1))R\log R$. Corollary~\ref{cor:upper}(iii) with $\kappa=2$ gives $\log\tau(D_R)\le(\frac56+o(1))R^3\log R$. Let $S_R$ be the special translate of $D_R$ with $m_1\le\tau$ (Lemma~\ref{lem:transl}); then $\tau(S_R)=\tau(D_R)$, $\Delta(S_R)=\Delta(D_R)\le\tau$ and $m_R\le2\tau$.
+\end{proof}
+
+\begin{remark}\label{rem:constr}
+(1) \emph{The constant $2$.} The $k$-th element must avoid $k-1$ classes modulo every prime of $(2R,R^2]$. The mean number of violated conditions in the block $\mathcal P_i$ is about $k\log\frac{J+i}{J+i-1}$, the weight has twice this degree, and each unit of degree costs a factor $ey_i/N_i$ in $\mathcal Y$, about the size of the primes of the block: in total $2k\log R\int_1^2da=2k\log R$. With the load $(R-k)\log R$ of the sorted plan this is at most $2R\log R$. The factor $2$ in the degree is the price of the square in \eqref{weight}; for integer-valued counts and small $S$ (we checked $3\le S\le6$) there are weights of degree $2S-1$, that is, polynomials $P$ of this degree with $P(0)=1$, $P(n)\le0$ for all integers $n\ge1$ and positive mean under the Poisson distribution of mean $S$; for instance $P(n)=(1-n)\prod_{r\in\{3,6,10\}}(n-r)(n-r-1)/(r(r+1))$ for $S=4$. We do not know whether the degree $cS$ with a constant $c<2$ is possible as $S\to\infty$.
+
+(2) \emph{A floor, and a conditional constant $\frac12$.} In the proof of Proposition~\ref{prop:B}, $d_k-\min D_{k-1}\ge M_k$, so the set constructed has $\log\Delta\ge\max_k\log M_k$, whatever the plans. With the sorted plans, $\log M_2=(1+o(1))R\log R$. In general $M_k$ is a multiple of $\prod_{p<R}p^{m_p(k)}$ with $m_p(k)=\max_{j<k}v_p(d_k-d_j)$, and by Lemmas~\ref{lem:levels} and~\ref{lem:vp}, for the levels $\ell_p$ of the set constructed, $\sum_km_p(k)\ge\sum_i\ell_p(i)-2\,\mathrm{dep}_p\ge R^2/(2(p-1))-5R-2\,\mathrm{dep}_p$; so $\max_k\log M_k\ge(\frac12-o(1))R\log R$ if $\log\Delta\ll R\log R$. The plans can attain this value: the depths of the sorted plan of each $p$ can be redistributed among the indices (one prime after the other, the smallest depths to the indices with the largest partial loads) so that $\max_kh(k)\le\frac12R\log R+O(R)$. With these \emph{balanced plans} the proof above gives only $\frac52$ in place of $2$, but the following hypothesis, which concerns only the classes that arise, would give $\frac12$.
+
+\emph{Hypothesis S.} There is a function $\psi(R)=o(R\log R)$ such that, for all large $R$: if $D'$ is a set of fewer than $R$ integers satisfying \eqref{star} with $\log\Delta(D')\le R\log R$, $M$ is a positive integer without prime factors $q>2R$, and $r$ is an integer, then there is an integer $t\in[1,e^{\psi(R)}]$ with $r+Mt\not\equiv d\pmod q$ for all $d\in D'$ and all primes $q>2R$ dividing $\tau(D')$.
+
+Under Hypothesis~S there are sets satisfying \eqref{star} with $\log\Delta\le(\frac12+o(1))R\log R$, and so, by Corollary~\ref{cor:upper}(iii), special sets with $\log\tau,\log m_R\le(\frac1{12}+o(1))R^3\log R$: insert the elements as in the proof of Proposition~\ref{prop:B}, with the balanced plans, taking for $d_k$ the element $r_0+M_kt$ given by the hypothesis for $D'=D_{k-1}$; the claim of that proof holds for (A), with $\mathcal Q$ the set of primes $q>2R$ dividing $\tau(D_{k-1})$. The admissible $t$ have density $e^{-O(R)}$, so one expects $\psi(R)\ll R$.
+
+(3) \emph{Numerical evidence.} We ran the construction for $8\le R\le36$ (sorted or balanced plans, the primes of $[R,2R]$ in the modulus or not) and, with more primes in the modulus, for $R=48,64$, taking the first admissible $t\ge1$. All $28$ sets obtained satisfy \eqref{star}; the special translates of those with $R\le36$ were checked against the definition. In every step of every run $\log t\le S+1.7$, where $S=-\sum_q\log(1-\rho_q/q)$ ranges up to $21.1$. So here the sieve step costs $e^{S+O(1)}=e^{O(R)}$, as Hypothesis~S predicts, and not $e^{2k\log R}$.
+
+(4) \emph{The $abc$ conjecture.} Assume that for every $\varepsilon>0$ there is $K_\varepsilon$ with $c\le K_\varepsilon\operatorname{rad}(abc)^{1+\varepsilon}$ for all coprime positive integers with $a+b=c$ \cite{Oes}. Then every set $D$ of $R$ integers satisfying \eqref{star} has $\mathcal L\ge(\frac3{16}-o(1))R^3\log R$, and therefore $\log\Delta(D)\ge(\frac38-o(1))R\log R$, $E(D)\ge(\frac1{24}-o(1))R\log R$ and $\mathcal L-V(R)\ge(\frac1{48}-o(1))R^3\log R$. We sketch the proof. For $d_i<d_j<d_k$ in $D$ divide the three differences by their greatest common divisor. This gives pairwise coprime integers with $a+b=c$, and by Lemma~\ref{lem:levels}, $v_p(abc)$ is the number of levels $C_{p,\lambda}$ containing exactly two of the three indices; a level with $n$ elements does so for $\binom n2(R-n)$ triples. Write $abc=ss'$ with $s$ composed of primes $p<R$ and $s'$ of primes $p\ge R$. Since $abc\le c^3$ and $\operatorname{rad}(abc)\le e^{\theta(R)}s'$, the conjecture gives $\log s'\ge(\log s-O_\varepsilon(R))/(2+3\varepsilon)$. Summing over the triples, in which every pair occurs $R-2$ times, we get $\mathcal L\ge\sum_{p<R}\log p\sum_\lambda F(|C_{p,\lambda}|)-O_\varepsilon(R^3)$ with $F(x)=\binom x2\bigl(1+\frac{R-x}{(2+3\varepsilon)(R-2)}\bigr)$, which is increasing on $[1,R]$, and the argument of Proposition~\ref{prop:A} gives $\mathcal L\ge\bigl(\frac16+\frac1{24(2+3\varepsilon)}-o(1)\bigr)R^3\log R$. So under the $abc$ conjecture the constant $\frac13$ of Theorem~\ref{thm:diam} is not attained, there are no sets with $E(D)\ll R$, and the bound of Proposition~\ref{prop:upper} is never $o(R^3\log R)$. This is not a lower bound for $\tau$.
+\end{remark}
+
+\section{Limits of the method}\label{sec:limits}
+
+The lower bounds for $\tau$ and the $\mu_i$ in Sections~\ref{sec:energy}--\ref{sec:two} use the arithmetic of $D$ only through the kernel identity \eqref{kernel}, the $2$-adic chain of Lemma~\ref{lem:vp}, and $|d_i-d_j|\ge1$. We show that these properties cannot give more than the order $R^2$.
+
+\begin{definition}\label{def:model}
+A \emph{weighted level system} of size $R\ge2$ consists of pairwise distinct real numbers $x_1,\dots,x_R$ and a finite family $(C_k,w_k)_{k\in\mathcal K}$ of non-empty sets $C_k\subseteq\{1,\dots,R\}$ (repetitions allowed) with weights $w_k>0$, such that
+\begin{itemize}
+\item[(M1)] $\log|x_i-x_j|=\sum_{k:\,i,j\in C_k}w_k$ for all $i\ne j$;
+\item[(M2)] the family contains sets $S_{R-1}\supset S_{R-2}\supset\dots\supset S_2$ with $|S_n|=n$, each with weight at least $\log 2$;
+\item[(M3)] $|x_i-x_j|\ge1$ for all $i\ne j$.
+\end{itemize}
+We put $t_i=\sum_{k:\,i\in C_k}w_k$ and call $T=\sum_kw_k$ the \emph{total weight}. The system is \emph{full} if the family also contains a set $S_1$ with one element and weight at least $\log 2$, with $S_1\subset S_2$ if $R\ge3$.
+\end{definition}
+
+Condition (M3) follows from (M1); we list it because it is what makes the radii $\frac12$ admissible. A set $D$ satisfying \eqref{star} gives the weighted level system with $x_i=d_i$ and the levels $C_{p,l}$ ($1\le l\le\mathrm{dep}_p$) with weights $\log p$, for which $t_i=\log\mu_i$ and $T=\log\tau(D)$: (M1) is \eqref{kernel} and (M2) is Lemma~\ref{lem:vp}. A special set $S$ gives the full system with $x_i=m_i$ and the sets $\{i:p^l\mid m_i\}$, for which $t_i=\log m_i$ (Lemma~\ref{lem:val} and the proof of Proposition~\ref{prop:ineq}).
+
+\begin{proposition}\label{prop:model}
+\textup{(a)} Let $J\subseteq\{1,\dots,R\}$ with $|J|\ge2$. The points $x_i$ ($i\in J$) with the family $(C_k\cap J,w_k)$, $k$ running over the indices with $C_k\cap J\ne\emptyset$, form a weighted level system of size $|J|$, with $t_i^J\le t_i$ and $T^J\le T$.
+
+\textup{(b)} The following results hold for every weighted level system, with $d_i$, $\log\mu_i$, $\log\tau$, $\Delta$ replaced by $x_i$, $t_i$, $T$, $\max_ix_i-\min_ix_i$, and with $Q(v)=\sum_kw_kv(C_k)^2$: Proposition~\ref{prop:ineq}; the bound \eqref{maxmu} and the bounds of Theorem~\ref{thm:main} for $\tau$ and $\sum_i\log\mu_i$; Theorem~\ref{thm:tradeoff}; Lemma~\ref{lem:dist}; Corollary~\ref{cor:Bprime}; Proposition~\ref{prop:conc}; Corollary~\ref{cor:L1}; Theorem~\ref{thm:two}. For full systems the bounds of Theorem~\ref{thm:main} for $m_R$ and $\sum_i\log m_i$ hold with $t_i$ in place of $\log m_i$.
+\end{proposition}
+
+\begin{proof}
+(a) (M1) and (M3) are inherited. The sets $S_n\cap J$, $n=R-1,\dots,2$, are nested; the first has at least $|J|-1$ elements, the last at most $2$, and consecutive sizes differ by at most one. So every size in $\{2,\dots,|J|-1\}$ occurs, which is (M2).
+
+(b) The proofs apply word for word. They use \eqref{kernel}, which is (M1) together with the definition of $t_i$; initial segments of every length $2,\dots,R-1$ of one ordering among the level sets, which is (M2) (for $m_i$: every length $1,\dots,R-1$), all other sets contributing non-negative terms; the admissibility of the radii $\frac12$, which is (M3); subsets $J$ in Lemma~\ref{lem:dist}, which is (a); and the three facts $|d_i-d_j|\ge\mu_i\mu_j/\tau$, $|d_i-d_j|\le\mu_i$ and $\Delta\ge2^{R-2}$. In a weighted level system, $t_i+t_j-\log|x_i-x_j|$ is the total weight of the sets containing $i$ or $j$, hence at most $T$; $\log|x_i-x_j|\le t_i$ by (M1); and the two points of $S_2$ lie in $R-2$ sets of the chain, so their distance is at least $2^{R-2}$. Finally $\sum_kw_k|C_k|=\sum_it_i$ and $\sum_kw_k|C_k|^2=\sum_it_i+2\sum_{i<j}\log|x_i-x_j|$, as needed for Theorem~\ref{thm:tradeoff} and Proposition~\ref{prop:conc}.
+\end{proof}
+
+The systems of small total weight constructed below rest on a sign lemma. For a real symmetric matrix $E$ let $\|E\|$ be its operator norm and $\|E\|_F=(\sum_{i,j}E_{ij}^2)^{1/2}\ge\|E\|$ its Frobenius norm, and put
+\[
+\varkappa=\frac{\pi}{2\log(1+\sqrt2)}=1.7822\ldots .
+\]
+This is Krivine's upper bound for Grothendieck's constant \cite{Kri}, and the lemma is an application of his argument (the entrywise sine of a matrix of norm at most $\log(1+\sqrt2)$, and the signs of a Gaussian vector); we include the short proof.
+
+\begin{lemma}[Sign lemma]\label{lem:signs}
+Let $E=(E_{ij})$ be a real symmetric $R\times R$ matrix with zero diagonal, and let $\Lambda>0$ satisfy $\Lambda\ge\varkappa\|E\|$. There are weights $w_C\ge0$ on the subsets $C\subseteq\{1,\dots,R\}$ such that
+\[
+\sum_Cw_C=4\Lambda,\qquad \sum_{C\ni i}w_C=2\Lambda\quad(1\le i\le R),\qquad \sum_{C\ni i,j}w_C=\Lambda+E_{ij}\quad(i\ne j).
+\]
+\end{lemma}
+
+\begin{proof}
+For symmetric matrices $A$, $B$ the entrywise product $A\circ B$ is a principal submatrix of the Kronecker product $A\otimes B$, so $\|A\circ B\|\le\|A\|\,\|B\|$, and the entrywise power $M^{\circ k}$ of a symmetric matrix $M$ has norm at most $\|M\|^k$. Let $M=\pi E/(2\Lambda)$, so that $\|M\|\le\log(1+\sqrt2)$, and let $\sin\circ M=\sum_{k\ge0}(-1)^kM^{\circ(2k+1)}/(2k+1)!$ be the entrywise sine. Then $\|\sin\circ M\|\le\sinh\|M\|\le1$, and $\sin\circ M$ has zero diagonal. So $G=I+\sin\circ M$ is positive semidefinite with $G_{ii}=1$, and there is a centred Gaussian vector $(g_1,\dots,g_R)$ with covariance matrix $G$. Put $s_i=\operatorname{sign}(g_i)$, which is $\pm1$ almost surely, with $\mathbb E[s_i]=0$. Let $i\ne j$ and write $G_{ij}=\cos\theta$ with $0\le\theta\le\pi$. The pair $(g_i,g_j)$ has the law of $(\langle u,Z\rangle,\langle u',Z\rangle)$, where $Z$ is a standard Gaussian vector in the plane and $u,u'$ are unit vectors at angle $\theta$; the two signs differ exactly when the direction of $Z$, which is uniform, lies in one of two opposite sectors of angle $\theta$. Hence $\mathbb P(s_i\ne s_j)=\theta/\pi$ and $\mathbb E[s_is_j]=1-2\theta/\pi=\frac2\pi\arcsin G_{ij}=\frac2\pi M_{ij}=E_{ij}/\Lambda$, because $|M_{ij}|\le\|M\|<\pi/2$. Let $C=\{i:s_i=+1\}$, a random subset, and $w_C=4\Lambda\,\mathbb P(C)$ for each of the $2^R$ subsets. Then $\sum_{C\ni i}w_C=4\Lambda\,\mathbb E[(1+s_i)/2]=2\Lambda$ and, for $i\ne j$, $\sum_{C\ni i,j}w_C=4\Lambda\,\mathbb E[(1+s_i)(1+s_j)/4]=\Lambda+E_{ij}$.
+\end{proof}
+
+The point of the operator norm is that $\|E\|\le\|E\|_F$ turns a second moment into a bound. We use two elementary sums over the ordered pairs of distinct $u,v\in\{0,\dots,R-1\}$:
+\begin{equation}\label{minsq}
+\sum_{u\ne v}\min(u,v)=\frac{R(R-1)(R-2)}3,\qquad \sum_{u\ne v}\min(u,v)^2=\frac{R(R-1)^2(R-2)}6 .
+\end{equation}
+
+\begin{theorem}[Barrier]\label{thm:barrier}
+For every $R\ge2$ there is a full weighted level system of size $R$ with total weight
+\[
+T\ \le\ \frac{4\varkappa\log2}{\sqrt{18}}\,R^2+2\varkappa R\log R+R\log2\ <\ 1.165\,R^2+3.6\,R\log R+R .
+\]
+Consequently the least total weight of a weighted level system of size $R$ lies between $(2-o(1))(\log2/\pi^2)R^2=(0.1405-o(1))R^2$ and $1.165\,R^2+O(R\log R)$.
+\end{theorem}
+
+\begin{proof}
+Take the sets $S_n=\{1,\dots,n\}$, $1\le n\le R-1$, with weight $\log2$ each. For $i\ne j$ exactly $R-\max(i,j)$ of them contain $i$ and $j$; let $F_{ij}=(R-\max(i,j))\log2$. As $(i,j)$ runs over the ordered pairs of distinct indices, $R-\max(i,j)$ runs over the numbers $\min(u,v)$ of \eqref{minsq}, which have mean $(R-2)/3$ and variance $(R-1)(R-2)/6-(R-2)^2/9=(R-2)(R+1)/18$. So with $c=(R-2)\log2/3$ the matrix $H$ with entries $H_{ij}=F_{ij}-c$ ($i\ne j$) and $H_{ii}=0$ has $\|H\|_F^2=(\log2)^2R(R-1)(R-2)(R+1)/18<(\log2)^2R^4/18$. Let $E_{ij}=\log|i-j|-\frac12\log R-H_{ij}$ for $i\ne j$ and $E_{ii}=0$. Since $0\le\log|i-j|<\log R$, the numbers $\log|i-j|-\frac12\log R$ have modulus at most $\frac12\log R$, and therefore $\|E\|\le\|E\|_F\le N_0:=(\log2/\sqrt{18})R^2+\frac12R\log R$. Apply Lemma~\ref{lem:signs} with $\Lambda=\varkappa N_0$, discard the empty set and the sets of weight zero, and put $g=\Lambda+c-\frac12\log R$ and $x_i=e^gi$. For $i\ne j$,
+\[
+\sum_{n:\,i,j\in S_n}\log2+\sum_{C\ni i,j}w_C=F_{ij}+\Lambda+\log|i-j|-\tfrac12\log R-F_{ij}+c=g+\log|i-j|=\log|x_i-x_j| ,
+\]
+which is (M1); (M3) follows because all weights are positive. The sets $S_{R-1},\dots,S_1$ give (M2) and fullness. The total weight is at most $(R-1)\log2+4\Lambda$, and $4\varkappa\log2/\sqrt{18}=1.16469\ldots$\,, $2\varkappa<3.6$. The lower bound in the last statement is Theorem~\ref{thm:two}, which holds for weighted level systems by Proposition~\ref{prop:model}.
+\end{proof}
+
+So no argument that uses only (M1)--(M3) can prove more than $\log\tau\gg R^2$, or more than $\log m_R\gg R^2$; in this sense the order $R^2$ is the limit of the method of Sections~\ref{sec:energy}--\ref{sec:two}. The system of Theorem~\ref{thm:barrier} has $t_i=2\Lambda+(R-i)\log2=(\frac12+o(1))T$ for every $i$ (the discarded empty set has weight $O(\Lambda/R)$, because $|C|$ has mean $R/2$ and variance $\frac14\sum_{i,j}\mathbb E[s_is_j]\le R/2$), and its diameter $\Delta$ satisfies $\log\Delta=(\frac14+o(1))T$; it has the shape described in Remark~\ref{rem:two}(3), apart from the value of the constant. The constant $1.165$ is not optimal: with $\Lambda=\varkappa\|E\|$ in place of $\varkappa N_0$ the same construction has total weight $1.02\,R^2$ for $R=2048$.
+
+The results of Section~\ref{sec:diam} use more, namely the levels of all primes $p<R$. Prescribing the level structure at all these primes does not raise the barrier above the order $R^2$. For a prime $p<R$ and a permutation $\sigma_p$ of $\{1,\dots,R\}$ put
+\begin{equation}\label{chains}
+C^\sigma_{p,l}=\sigma_p\bigl(\{1,\dots,R-l(p-1)\}\bigr)\qquad(1\le l\le L_p).
+\end{equation}
+These sets are nested and have the sizes that Lemma~\ref{lem:vp} allows as the smallest. They are the sets $\{i:\ell(i)\ge l\}$ of the $p$-plan $\ell=\ell_p\circ\sigma_p^{-1}$, where $\ell_p$ is the sorted plan of Section~\ref{sec:constr} (Lemma~\ref{lem:sorted}). Recall $b(R)=\prod_{p<R}p^{L_p}$ and $\log b(R)\ll R\log R$, and let
+\[
+B=\sum_p\Bigl(\frac{\log p}{p-1}\Bigr)^2=1.3856\ldots,
+\]
+the sum being over all primes.
+
+\begin{theorem}[Barrier with the small primes exact]\label{thm:barrier2}
+For every $R\ge3$ there are permutations $\sigma_p$ of $\{1,\dots,R\}$, one for each prime $p<R$, and a weighted level system of size $R$ whose family consists of the sets $C^\sigma_{p,l}$ of \eqref{chains} \textup{(}$p<R$, $1\le l\le L_p$\textup{)} with the weights $\log p$ and of further sets with positive weights, and whose total weight is
+\[
+T\ \le\ \log b(R)+4\varkappa\Bigl(\sqrt{B/6}\,R^2+\tfrac12R\log R\Bigr)\ \le\ 3.43\,R^2+O(R\log R).
+\]
+\end{theorem}
+
+\begin{proof}
+For permutations $\sigma_p$ and $i\ne j$ let
+\[
+F_{ij}=\sum_{p<R}\log p\cdot\min\bigl(\ell_p(\sigma_p^{-1}(i)),\ell_p(\sigma_p^{-1}(j))\bigr),
+\]
+the total weight of the sets \eqref{chains} containing $i$ and $j$. Choose the $\sigma_p$ independently and uniformly at random, and fix $i\ne j$. Then $(a,b)=(\sigma_p^{-1}(i),\sigma_p^{-1}(j))$ is a uniform ordered pair of distinct indices. So the terms $Z_p=\log p\cdot\min(\ell_p(a),\ell_p(b))$ of $F_{ij}$ are independent, their means $m_p$ do not depend on $(i,j)$, and by $\ell_p(k)\le(R-k)/(p-1)$ and \eqref{minsq}
+\[
+\operatorname{Var}Z_p\le\mathbb E[Z_p^2]\le\Bigl(\frac{\log p}{p-1}\Bigr)^2\,\mathbb E\bigl[\min(R-a,R-b)^2\bigr]=\Bigl(\frac{\log p}{p-1}\Bigr)^2\frac{(R-1)(R-2)}6 .
+\]
+Let $c=\sum_{p<R}m_p$, $H_{ij}=F_{ij}-c$ for $i\ne j$, and $H_{ii}=0$. Then $\mathbb E\|H\|_F^2=\sum_{i\ne j}\sum_{p<R}\operatorname{Var}Z_p\le BR^4/6$, and we fix permutations with $\|H\|_F\le\sqrt{B/6}\,R^2$.
+
+Now argue as for Theorem~\ref{thm:barrier}. Let $E_{ij}=\log|i-j|-\frac12\log R-H_{ij}$ for $i\ne j$ and $E_{ii}=0$, so that $\|E\|\le\|E\|_F\le N_0:=\sqrt{B/6}\,R^2+\frac12R\log R$. Apply Lemma~\ref{lem:signs} with $\Lambda=\varkappa N_0$, discard the empty set and the sets of weight zero, and put $g=\Lambda+c-\frac12\log R$ and $x_i=e^gi$. For $i\ne j$ the total weight of the sets containing $i$ and $j$ is $F_{ij}+\Lambda+E_{ij}=g+\log|i-j|=\log|x_i-x_j|$. This is (M1), and (M3) follows. The sets $C^\sigma_{2,l}$ have the sizes $R-1,\dots,2$ and the weight $\log2$, which is (M2). The sets \eqref{chains} have total weight $\sum_{p<R}L_p\log p=\log b(R)$, the others at most $4\Lambda$, and $4\varkappa\sqrt{B/6}=3.4259\ldots$\,.
+\end{proof}
+
+The systems of Theorem~\ref{thm:barrier2} satisfy, besides the results listed in Proposition~\ref{prop:model}, also Proposition~\ref{prop:A}, the bounds of Theorem~\ref{thm:diam} and Proposition~\ref{prop:C} (with $\mathcal L=\sum_{i<j}\log|x_i-x_j|$ and $E=\log(\max_ix_i-\min_ix_i)-\delta_R$): their proofs use only the sizes of the levels $C_{p,l}$ with $p<R$ and $l\le L_p$, the identity $\mathcal L=\sum_kw_k\binom{|C_k|}2$, and, in Proposition~\ref{prop:A}(ii), the order of real points. So every lower bound for $\log\tau$ proved in Sections~\ref{sec:energy}--\ref{sec:diam} holds for these systems, whose total weight is $O(R^2)$. The constant $3.43$ is not optimal either: for random permutations and $R=256$, $1024$ the construction with $\Lambda=\varkappa\|E\|$ has total weight about $1.4\,R^2$. With all $\sigma_p$ equal to the identity it has $4.9\,R^2$, $6.8\,R^2$, $8.7\,R^2$ for $R=64$, $256$, $1024$, and this growth is necessary (see the comments after Corollary~\ref{cor:Bexact}).
+
+The chains \eqref{chains} are not artefacts of the model. They are the level structures, at all primes below $R$, of sets satisfying \eqref{star}.
+
+\begin{proposition}[Plans are free]\label{prop:free}
+Let $R\ge2$ and $y\ge R$, and for every prime $p<R$ let $\ell_p$ be a $p$-plan on $\{1,\dots,R\}$. There is a set $D=\{d_1,\dots,d_R\}$ satisfying \eqref{star} such that $v_p(d_i-d_j)=\min(\ell_p(i),\ell_p(j))$ for all $i\ne j$ and all primes $p<R$, and such that no prime $q\in[R,y]$ divides a difference $d_i-d_j$. In particular, for arbitrary permutations $\sigma_p$ there is such a set whose levels at the primes $p\le y$ are exactly the sets $C^\sigma_{p,l}$ of \eqref{chains}.
+\end{proposition}
+
+\begin{proof}
+We construct $d_1=0,d_2,\dots,d_R$ so that every $D_k=\{d_1,\dots,d_k\}$ has the properties stated. Let $2\le k\le R$ and suppose that $D_{k-1}$ has them. By Lemma~\ref{lem:insert}(b) there is, for each prime $p<R$, a residue class modulo a power of $p$ all of whose elements realise $\ell_p$ together with $D_{k-1}$. Let $\mathcal Q$ be the finite set of the primes of $[R,y]$ and of the primes $q>y$ dividing $\tau(D_{k-1})$. For $q\in\mathcal Q$ there is a class modulo $q$ containing no element of $D_{k-1}$, because $k-1<R\le q$. Let $d_k$ be an integer in all these classes. At the primes $p<R$, \eqref{star} holds by Lemma~\ref{lem:insert}(a). For $q\in\mathcal Q$, $d_k$ is alone in its class modulo $q$, so the classes modulo $q^\lambda$ with two or more elements are those of $D_{k-1}$, and $q$ divides no difference if $q\le y$. For a prime $q>y$ outside $\mathcal Q$ the elements of $D_{k-1}$ are pairwise incongruent modulo $q$, so only the class of $d_k$ can contain two elements. For the last statement take the plans $\ell_p\circ\sigma_p^{-1}$; by Lemma~\ref{lem:levels} the levels of $D$ at $p<R$ are then the sets $\{i:\ell_p(\sigma_p^{-1}(i))\ge l\}$ with at least two elements, that is, the sets \eqref{chains}.
+\end{proof}
+
+Hence an argument that is valid for all sets satisfying \eqref{star} and whose only inputs are (M1)--(M3) and the level structures of the primes $p\le y$, for any $y$, applies to the systems of Theorem~\ref{thm:barrier2}, and cannot prove more than $\log\tau\ge3.43\,R^2+O(R\log R)$. The scope of this statement is limited in two ways. It is asymptotic. And it concerns arguments that treat the levels of the primes above $y$ as sets with arbitrary positive weights. For a set satisfying \eqref{star} these weights are logarithms of distinct primes, each at least $\log y$, whereas Lemma~\ref{lem:signs} may produce up to $2^R$ sets of arbitrarily small weight (by Carath\'eodory's theorem $\binom R2+R+1$ sets suffice, of average weight $O(1)$); the larger $y$, the more the model gives away.
+
+\begin{remark}\label{rem:model}
+(1) \emph{What the model drops.} Let $d_1,\dots,d_R$ be integers with a family satisfying (M1) in which every set has at least two elements, every weight is $\log p$ for a prime $p$, and the sets of each prime are nested, $C_{p,1}\supseteq C_{p,2}\supseteq\cdots$. Then $v_p(d_i-d_j)$ is the number of sets of $p$ containing $i$ and $j$, so $d_i\equiv d_j\pmod{p^l}$ if and only if $i,j\in C_{p,l}$. Hence $D$ satisfies \eqref{star}, and the family consists of its levels. (If the points are only assumed real, the differences are integers, so the points are integers up to translation.) Thus the model relaxes exactly one thing: that the weights are logarithms of primes, with nested sets for each prime. In the systems of Theorem~\ref{thm:barrier2} this holds at every prime $p<R$, with level structures that occur for sets satisfying \eqref{star} (Proposition~\ref{prop:free}). So a proof of $\log\tau\ge CR^2$ with a large constant $C$, and a fortiori of $\log\tau\gg R^{2+\delta}$, must use in an essential way that the weights of the levels of the primes $p\ge R$ are logarithms of distinct primes.
+
+(2) \emph{Small cases.} For a set $D$ satisfying \eqref{star} let $T_{\mathrm{mod}}(D)$ be the least total weight of a weighted level system on the points $e^gd_i$, with $g\ge0$ free, whose family contains the $2$-adic levels of $D$ with weight $\log 2$. This is a linear programme in $g$ and the weights of the $2^R-R-1$ subsets with at least two elements, and $T_{\mathrm{mod}}(D)\le\log\tau(D)$. For the minimal sets of Table~\ref{tab:min} with $3\le R\le9$ we find $T_{\mathrm{mod}}(D)=\log\tau(D)=\log a(R)$, to the precision $10^{-6}$ of the computation: on these points the true levels are optimal. But for the sets of minimal diameter with $R=8$ and $R=9$ given in Section~\ref{sec:comp},
+\[
+T_{\mathrm{mod}}=16.7067<\log a(8)=16.7105\qquad\text{and}\qquad T_{\mathrm{mod}}=21.395<\log a(9)=22.369
+\]
+(these two sets have $\log\tau=19.28$ and $31.53$). So already for $R=8$ and $R=9$ the model has systems of smaller total weight than every set satisfying \eqref{star}. For the set with $R=10$ of Section~\ref{sec:comp}, $T_{\mathrm{mod}}=28.27$ against $\log\tau=34.98$.
+
+(3) \emph{The $abc$ inequality in the model.} In a system of Theorem~\ref{thm:barrier2} read each of the further sets as the single level of a prime of its own. For a triple $\{i,j,k\}$ let $W_2$ be the total weight of the sets containing exactly two of $i,j,k$, and $W_{\mathrm{rad}}$ the same sum in which the sets $C^\sigma_{p,l}$ of each prime $p<R$ together count at most once, with weight $\log p$; these are the analogues of $\log(abc)$ and $\log\operatorname{rad}(abc)$ in Remark~\ref{rem:constr}(4). The further sets contribute the same amount to both, namely $4\Lambda$ times the probability that exactly two of $s_i,s_j,s_k$ are $+1$. By the symmetry $g\mapsto-g$ this probability is $(3-N_{ij}-N_{ik}-N_{jk})/8$ with $N=E/\Lambda$, and $|N_{ij}|\le1/\varkappa$, so the contribution is at least $\frac32(1-1/\varkappa)\Lambda>0.65\,\Lambda$. Hence
+\[
+W_{\mathrm{rad}}\ \ge\ W_2-\log b(R)\ =\ \bigl(1-O(\log R/R)\bigr)W_2
+\]
+for every triple, since $W_2\gg R^2$. So the $abc$ inequality for the triples, \emph{with the further sets counted as distinct primes}, holds in these systems, almost by definition. This does not show that the $abc$ conjecture is useless for special sets: its content for integers lies in what the model drops, namely that the further sets are levels of distinct primes $p\ge R$, of weight at least $\log R$ each, while here there may be $2^R$ of them, of arbitrarily small weight.
+
+(4) \emph{Unit equations.} Let $D$ satisfy \eqref{star}, let $\mathcal S$ be the set of primes dividing $\tau(D)$ and $s=|\mathcal S|$. Every ordered triple of distinct indices gives a solution $x=(d_j-d_i)/(d_k-d_i)$, $y=(d_k-d_j)/(d_k-d_i)$ of $x+y=1$ in $\mathcal S$-units, so there are at most $R(R-1)(R-2)$ solutions of this kind. Evertse's theorem (\cite{Eve}, as quoted in \cite[p.~189]{BS}) bounds the number of solutions of this equation in $\mathcal S$-units of $\mathbb Q$ by $3\cdot7^{2s+3}$. With $N$ distinct solutions this gives $s\ge\frac12(\log_7(N/3)-3)$, which is at most $0.771\log R-1.78$, whereas $s\ge\pi(R-1)$ by Lemma~\ref{lem:vp}; in fact $R(R-1)(R-2)\le3\cdot7^{2\pi(R-1)+3}$ for every $R\ge3$, so the counting inequality carries no information. This is not a matter of constants: by \cite[Theorem~4]{EST} there are, for every large $s$, sets of $s$ primes for which the equation has at least $\exp\bigl((4-\varepsilon)\sqrt{s/\log s}\bigr)$ solutions, and the best bound in terms of $s$ alone is non-decreasing in $s$; so no bound that depends only on $|\mathcal S|$ can give more than $s\gg(\log R)^2\log\log R$ from $R^3$ solutions. Effective results give less still. Let $R\ge3$, $\{i,j\}=C_{2,\mathrm{dep}_2}$, and let $k$ be the index with the least $\ell_2$, which is unique by Lemma~\ref{lem:vp}. Dividing the three differences of $d_i,d_j,d_k$ by their greatest common divisor we obtain pairwise coprime integers $a+b=c$ with $abc\mid\tau(D)$ and $c\ge2^{R-2}$. The theorem of Stewart and Yu \cite{SY}, as quoted in \cite[Section~5.4]{MM}, $\log c<K\operatorname{rad}(abc)^{1/3}(\log\operatorname{rad}(abc))^3$, then gives $\log\operatorname{rad}\tau(D)\ge(3-o(1))\log R$, and the $abc$ conjecture applied to this triple gives $\log\operatorname{rad}\tau(D)\ge(1-\varepsilon)(R-2)\log2-O_\varepsilon(1)$; for large $R$ both are weaker than $\log\operatorname{rad}\tau(D)\ge\theta(R-1)$, which follows from Lemma~\ref{lem:vp}.
+\end{remark}
+
+\subsection*{Aligned sets}
+The systems of Theorem~\ref{thm:barrier2} have small total weight because the chains of different primes order the indices differently. When they do not, the energy inequality gives more.
+
+\begin{definition}\label{def:aligned}
+Let $2\le y\le R-1$. A set $D$ of $R$ integers satisfying \eqref{star} is \emph{$y$-aligned} if there is an ordering of the indices for which every level $C_{p,l}$ with $p\le y$ and $1\le l\le\mathrm{dep}_p$ is an initial segment; equivalently, if the levels of the primes $p\le y$ are totally ordered by inclusion.
+\end{definition}
+
+Every set satisfying \eqref{star} is $2$-aligned, and this is what the proof of Theorem~\ref{thm:main} uses. Write $M(y)=\sum_{p\le y}\log p/(p-1)=\log y+O(1)$ and recall $\theta(y)=\sum_{p\le y}\log p\ll y$.
+
+\begin{lemma}\label{lem:sizes}
+Let $D$ satisfy \eqref{star} with $R$ elements, let $p<R$ be a prime, and let $\mathcal N_p$ be the set of the sizes $|C_{p,l}|$, $1\le l\le\mathrm{dep}_p$.
+
+\textup{(i)} For every integer $m$ with $p\le m\le R-p+1$ there is an $n\in\mathcal N_p$ with $m\le n\le m+p-2$.
+
+\textup{(ii)} If $\phi\colon[0,R]\to[0,\infty)$ satisfies $|\phi(a)-\phi(b)|\le\Phi\,|a-b|$ for all $a,b$, then
+\[
+\sum_{n\in\mathcal N_p}\phi(n)\ \ge\ \frac1{p-1}\sum_{m=p}^{R-2p}\phi(m)-\Phi R .
+\]
+\end{lemma}
+
+\begin{proof}
+(i) By Lemma~\ref{lem:vp}, $|C_{p,1}|\ge R-p+1\ge m$, consecutive sizes differ by at most $p-1$, and the last size is at most $p$. Let $l$ be the largest index with $|C_{p,l}|\ge m$. If $l=\mathrm{dep}_p$, then $m\le|C_{p,l}|\le p\le m$. Otherwise $|C_{p,l}|\le|C_{p,l+1}|+p-1\le m+p-2$.
+
+(ii) Consider the blocks $\{p+t(p-1),\dots,p+(t+1)(p-1)-1\}$ for the integers $t\ge0$ with $p+t(p-1)\le R-p+1$. There are at most $R/(p-1)$ of them, they are disjoint and cover $[p,R-2p]$, and by (i) each contains some $n_t\in\mathcal N_p$. For $m$ in the block of $n_t$ we have $\phi(m)\le\phi(n_t)+\Phi(p-2)$. Sum over the $p-1$ elements of each block and over the blocks, use $\phi\ge0$, and divide by $p-1$.
+\end{proof}
+
+\begin{theorem}[Aligned sets]\label{thm:aligned}
+Let $D$ satisfy \eqref{star} with $R\ge3$ elements and be $y$-aligned. Then
+\[
+\max_i\log(2\mu_i)\ge\frac{2R}{\pi^2}\Bigl(\frac R2M(y)-10\,\theta(y)\Bigr),\qquad
+A=\sum_i\log\mu_i\ge\frac{R^3-R}{12}M(y)-\frac52R^2\theta(y)-R\log2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Order the indices so that the levels of the primes $p\le y$ are initial segments, and use the two test vectors of the proof of Theorem~\ref{thm:main}. For the first bound let $v_{(k)}=s_k-s_{k-1}$ with $s_k=\sin(\pi k/R)$, so that $v(C)=s_n$ for an initial segment $C$ of length $n$, and $\sum_iv_i^2=2R\sin^2(\pi/2R)\le\pi^2/(2R)$ by \eqref{trig}. By Proposition~\ref{prop:ineq}, keeping one level of each size for each $p\le y$,
+\[
+\max_i\log(2\mu_i)\cdot\frac{\pi^2}{2R}\ \ge\ \sum_iv_i^2\log(2\mu_i)\ \ge\ \sum_{p\le y}\log p\sum_{n\in\mathcal N_p}s_n^2 .
+\]
+Apply Lemma~\ref{lem:sizes}(ii) to $\phi(x)=\sin^2(\pi x/R)$, for which $\Phi=\pi/R$. By \eqref{trig}, $\sum_{m=p}^{R-2p}s_m^2\ge R/2-3p$, since fewer than $3p$ terms, each at most $1$, are omitted. Hence $\sum_{n\in\mathcal N_p}s_n^2\ge R/(2(p-1))-3p/(p-1)-\pi\ge R/(2(p-1))-10$. For the second bound let $v$ be the vector with entries $\pm1$ (and $0$) of the third part of that proof, so that $v(C)^2=\min(n,R-n)^2$ and $A+R\log2\ge\sum_iv_i^2\log(2\mu_i)$. Apply the lemma to $\phi(x)=\min(x,R-x)^2$, for which $\Phi=R$; since $\sum_{m=1}^{R-1}\phi(m)\ge(R^3-R)/12$ and fewer than $3p$ terms, each at most $R^2/4$, are omitted, $\sum_{n\in\mathcal N_p}\phi(n)\ge(R^3-R)/(12(p-1))-\frac32R^2-R^2$. Summing over $p\le y$ with the weights $\log p$ gives the two bounds.
+\end{proof}
+
+The explicit error terms are crude, and the theorem is asymptotic in substance: with $y=R/\log R$ the two right-hand sides are negative for $R=100$ and positive for $R\ge10^3$ (we checked $R=10^3,\dots,10^6$).
+
+\begin{corollary}\label{cor:aligned}
+Let $D$ satisfy \eqref{star} with $R$ elements and be $y$-aligned for $y=R/\log R$. Then, as $R\to\infty$:
+\begin{enumerate}
+\item[\textup{(i)}] $\log\tau(D)\ge\max_i\log\mu_i\ge\frac1{\pi^2}R^2\bigl(\log R-\log\log R-O(1)\bigr)$ and $A\ge\frac1{12}R^3\bigl(\log R-\log\log R-O(1)\bigr)$;
+\item[\textup{(ii)}] if $\log\Delta(D)\le\kappa R\log R$ with a constant $\kappa>0$, then $\log\tau(D)\ge(1-o(1))\,R^3\log R/(12+144\kappa)$;
+\item[\textup{(iii)}] $\mathcal L\ge(\lambda_0-o(1))R^3\log R$ and $\log\Delta(D)\ge(2\lambda_0-o(1))R\log R$, where $\lambda_0=(3+\sqrt{33})/48$ and $2\lambda_0=0.3644\ldots$\,.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) follows from Theorem~\ref{thm:aligned}, because $M(y)\ge\sum_{p\le y}\log p/p=\log y-O(1)$ and $\theta(y)\ll R/\log R$.
+
+(ii) By Theorem~\ref{thm:tradeoff}, $\log\tau\ge A^2/(A+2\mathcal L)$, which is increasing in $A$, and $2\mathcal L\le R^2\log\Delta\le\kappa R^3\log R$. Insert $A\ge(\frac1{12}-o(1))R^3\log R$.
+
+(iii) Write $\mathcal L=\lambda R^3\log R$; we may assume $\lambda\le1$. For every prime $p<R$ the levels $l\le L_p$ contribute at least $\sum_{l\le L_p}\binom{R-l(p-1)}2$ to $\sum_{i<j}v_p(d_i-d_j)$ and each further level at least $1$; so $\sum_{p<R}(\mathrm{dep}_p-L_p)\log p\le\sum_{p<R}\log p\sum_{i<j}v_p(d_i-d_j)-V(R)$. With $\mathrm{dep}_p\le\sum_{i<j}v_p(d_i-d_j)$ for $p\ge R$ this gives
+\[
+\log\tau(D)\ \le\ \mathcal L-V(R)+\log b(R)\ =\ \bigl(\lambda-\tfrac16+o(1)\bigr)R^3\log R
+\]
+by Proposition~\ref{prop:A}. On the other hand $\log\tau\ge A^2/(A+2\mathcal L)\ge(\frac1{144}-o(1))R^3\log R/(\frac1{12}+2\lambda)$, as in (ii). Hence $(\lambda-\frac16)(\frac1{12}+2\lambda)\ge\frac1{144}-o(1)$. The left-hand side is increasing in $\lambda\ge\frac16$ and equals $\frac1{144}$ at $\lambda=\lambda_0$, the positive root of $96\lambda^2-12\lambda-1$. So $\lambda\ge\lambda_0-o(1)$, and $\log\Delta\ge\mathcal L/\binom R2$ by Proposition~\ref{prop:A}(ii).
+\end{proof}
+
+So aligned sets cannot attain the constant $\frac13$ of Theorem~\ref{thm:diam}; for arbitrary sets we know this only under the $abc$ conjecture, which gives $\frac38$ (Remark~\ref{rem:constr}(4)). The sets constructed in Section~\ref{sec:constr} are aligned, and for them Heath-Brown's order $R^3\log R$ is exact:
+
+\begin{corollary}\label{cor:Bexact}
+The sets of Proposition~\ref{prop:B} are $(R-1)$-aligned, with respect to the order in which their elements are constructed. Consequently they have $\log\tau\ge(1-o(1))R^3\log R/(300+144\varepsilon)$, and the sets $S_R$ of Theorem~\ref{thm:B} satisfy
+\[
+\bigl(\tfrac1{300}-o(1)\bigr)R^3\log R\ \le\ \log\tau(S_R)\ \le\ \bigl(\tfrac56+o(1)\bigr)R^3\log R .
+\]
+\end{corollary}
+
+\begin{proof}
+By property (A) in the proof of Proposition~\ref{prop:B}, the set $D=D_R$ realises the sorted plans $\ell_p$ of the primes $p<R$: $v_p(d_i-d_j)=\min(\ell_p(i),\ell_p(j))$ for $i\ne j$. Hence, by Lemma~\ref{lem:sorted}, its levels at $p<R$ are the sets $\{k:\ell_p(k)\ge l\}=\{1,\dots,R-l(p-1)\}$ with $1\le l\le L_p$. Now apply Corollary~\ref{cor:aligned}(ii) with $\kappa=2+\varepsilon$; in Theorem~\ref{thm:B}, $\varepsilon\to0$. The upper bound is part of Theorem~\ref{thm:B}.
+\end{proof}
+
+Theorem~\ref{thm:tradeoff} gives $\log\tau\gg R^3/\log R$ for all sets with $\log\Delta\ll R\log R$; for aligned ones Corollary~\ref{cor:aligned}(ii) gains the factor $\log^2R$. We add three comments. First, any construction with $\log\tau=o(R^2\log R)$, in particular one that attains the order $R^2$ of Theorems~\ref{thm:main} and~\ref{thm:two}, must be non-aligned: the chains of different small primes must order the elements differently. Of the sets computed for Remark~\ref{rem:constr}(3), the $13$ built with sorted plans are $(R-1)$-aligned, and for them the sum $\sum_p\log p\sum_ns_n^2$ of the proof of Theorem~\ref{thm:aligned} over all $p<R$ is $2.8$ ($R=8$) to $4.4$ ($R=36$) times its part from $p=2$; none of the $15$ built with balanced plans is $(R-1)$-aligned. Secondly, the proof of Theorem~\ref{thm:aligned} uses only Proposition~\ref{prop:ineq} and the sizes of the levels, so it applies to weighted level systems: a system that contains the sets \eqref{chains} with all $\sigma_p$ equal has total weight $T\ge\max_it_i\ge(\frac1{\pi^2}-o(1))R^2\log R$. Thus the permutations in Theorem~\ref{thm:barrier2} cannot be equal, and the gain from $R^2\log R$ to $R^2$ there comes from their general position. Thirdly, we see no way to obtain alignment by passing to subsets: two orderings of $R$ elements need not agree, up to reversal, on more than about $\sqrt R$ elements (this is the order for independent random orderings), and by Proposition~\ref{prop:free} arbitrary orderings occur.
+
+\section{Consequences for the applications}\label{sec:app}
+
+We record what the bounds mean for the pigeonhole method. We state the reductions at the level of precision needed for exponents and do not optimise constants.
+
+\subsection*{Consecutive smooth numbers (Erd\H{o}s \#368)}
+In the argument of \cite[\S3]{BET}, one takes $y=x^{1/u}$, a special set with $R=[(2u)^{2u}]$ elements and $M=R^{\alpha R^3}$ (from Heath-Brown's construction), and considers the sets $T_i=\{t\le x/M: m_it+1 \text{ is } y\text{-smooth}\}$. Their Lemma~3.2 gives $|T_i|\gg (x/M)u^{-2u}$ for moduli up to $y^{1-\varepsilon}$, and they need $M\le\sqrt y$; inclusion--exclusion then shows that two of the $T_i$ intersect in many points, and each intersection yields an $n$ with $n(n+1)$ $y$-smooth by the identity above. In an idealised version, the sets $T_i$ have relative density about $\rho(u)=u^{-(1+o(1))u}$ (Dickman's function); this would follow from asymptotics for smooth numbers in arithmetic progressions to moduli up to $m_R$ \cite{Gra93,FT91}. The method then needs $R\ge u^{(1+o(1))u}$, together with $m_R\le x$. In fact it needs more: the integers $k,k+1\le m_R$ of the identity must themselves be $y$-smooth, which is guaranteed only if $m_R\le y$. We use the weaker requirement $m_R\le x$; the stronger one leads to the same conclusion below, since $u=(\log x)^{o(1)}$.
+
+By Theorem~\ref{thm:main}, $m_R\le x$ forces $(\log2/\pi^2)R^2\le\log x+O(1)$. Hence $u^{(2+o(1))u}\le\log x$, that is, $u\le(\tfrac12+o(1))\log_2x/\log_3x$. Therefore:
+
+\begin{heuristic}\label{cor:368}
+The argument above, run with any special sets, cannot produce infinitely many $n$ with $P(n(n+1))\le\exp\bigl(c\log n\log_3n/\log_2n\bigr)$ for a constant $c<2$.
+\end{heuristic}
+
+This is a heuristic and not a theorem, because ``the argument above'' is not a formal notion. What is proved is the input: under the two requirements $R\ge u^{(1+o(1))u}$ and $m_R\le x$, Theorem~\ref{thm:main} forces $u\le(\frac12+o(1))\log_2x/\log_3x$. The first requirement reflects the fact that $y$-smooth numbers in the progressions $1 \bmod m_i$ have relative density at most about $\rho(u)$.
+
+Conversely, if special sets with $\log m_R\le R^{\theta+o(1)}$ are available and the smooth numbers in the progressions involved can be counted accurately, the same argument should give $c=\theta+\varepsilon$. With Heath-Brown's $\theta=3$ this would be $c=3+\varepsilon$, compared with the constant $8$ implicit in \cite[Theorem~3]{BET}. We do not claim the details here. Granted these hedges, the truth for special sets ($2\le \theta\le 3$) would decide the limit of the method between $2$ and $3$. We are not aware of any result with a constant below $2$ by any method. (Theorem~\ref{thm:two} does not change this discussion, because it concerns $\tau$ and not $m_R$.) We note that \cite{EP368} currently lists only Schinzel's weaker bound $n^{O(1/\log_3n)}$ for this problem.
+
+\subsection*{Consecutive integers with large prime factors}
+According to the zbMATH review of \cite{HB87}, Heath-Brown proved that $n$ and $n+1$ both have a prime factor $>n^{1-\varepsilon}$ for infinitely many $n$, with $\varepsilon=c(\log\log n/\log n)^{1/4}$. This sharpens a qualitative result of Hildebrand \cite{Hil85}. In a pigeonhole argument of the same shape, one needs $R\asymp1/\varepsilon$ elements and $\log m_R\ll\varepsilon\log n$. With $\log m_R\asymp R^\theta(\log R)^\eta$ this gives $\varepsilon\asymp\bigl((\log\log n)^\eta/\log n\bigr)^{1/(\theta+1)}$, which matches the exponent $1/4$ when $\theta=3$, $\eta=1$. If the argument of \cite{HB87} has this shape (we have not been able to consult it), Theorem~\ref{thm:main} implies that the method cannot reach $\varepsilon=o\bigl((\log n)^{-1/3}\bigr)$.
+
+\section{Computations}\label{sec:comp}
+
+Let $a(R)$ be the minimum of $\tau(S)$ over special sets $S$ with $R$ elements (OEIS A221279). By Lemma~\ref{lem:transl}, $a(R)$ is the least $\tau$ for which there is a set $D=\{0\}\cup D'$, with $D'$ a set of $R-1$ divisors of $\tau$, such that all differences divide $\tau$, $D$ satisfies \eqref{star}, and $\tau(D)=\tau$. By Lemma~\ref{lem:vp}, $\tau$ is a multiple of $b(R)=\prod_{p<R}p^{\lfloor(R-2)/(p-1)\rfloor}$. We scanned $\tau=b(R)k$, $k=1,2,\dots$ in increasing order. For each $\tau$ we ran an exact branch-and-bound clique search on the divisors of $\tau$ (edges: differences dividing $\tau$), pruning with \eqref{star} (which is inherited by subsets, so the pruning is sound). Every set found was translated to a special set via the Chinese remainder theorem and checked directly against the definition.
+
+As an independent check for $R\le6$, we enumerated directly from the definition all special sets with $m_1\le3600$. This suffices because by Lemma~\ref{lem:transl} every $D$ satisfying \eqref{star} with $\tau(D)\le 3600$ has a special translate with $m_1\le3600$. For $R=7$ the same direct enumeration with $m_1\le 131040$ also confirms $a(7)$. Both methods agree. For $R=9$ the scan was carried out by three independent programs, which use different normalisations of $D$ (the element that is alone in its class modulo $2$ placed at $0$ and signed odd divisors; $\min D=0$ and positive divisors; the $2$-adically closest pair placed at $\{0,u\}$) and different tests of \eqref{star}. Each of them reproduces $a(4),\dots,a(8)$, finds no set with $9$ elements for $\tau<5182531200=42845\,b(9)$, and finds at this value the set of Table~\ref{tab:min} or its mirror image. A separate enumeration of all sets $D$ with $\min D=0$, nonzero elements dividing $5182531200$, and the required properties finds exactly these two, so the minimiser for $R=9$ is unique up to translation and reflection.
+
+\begin{table}[ht]
+\centering
+\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{rrll}
+\toprule
+$R$ & $a(R)$ & factorisation & a special set attaining it\\
+\midrule
+3 & 2 & $2$ & $\{2,3,4\}$\\
+4 & 12 & $2^2\cdot3$ & $\{12,15,16,18\}$\\
+5 & \textbf{72} & $2^3\cdot3^2$ & $\{72,78,80,81,84\}$\\
+6 & \textbf{3600} & $2^4\cdot3^2\cdot5^2$ & $\{3600,3660,3672,3675,3680,3690\}$\\
+7 & 131040 & $2^5\cdot3^2\cdot5\cdot7\cdot13$ & $\{32760,33488,33540,33579,33600,33670,33696\}$\\
+8 & \textbf{18083520} & $2^6\cdot3^3\cdot5\cdot7\cdot13\cdot23$ & $1147608+\{0,552,1242,1288,1449,1512,1656,1932\}$\\
+9 & \textbf{5182531200} & $2^7\cdot3^3\cdot5^2\cdot7\cdot11\cdot19\cdot41$ & $4727719920+\{0,330,528,880,924,1155,1232,1320,1680\}$\\
+10 & \textbf{1548043078982400} & $2^{8}\cdot3^4\cdot5^2\cdot7^2\cdot11^2\cdot13\cdot17\cdot43\cdot53$ & $717086060853120+D$\\
+\bottomrule
+\end{tabular}
+\caption{Minimal $\tau$. Bold entries are new or corrected. OEIS A221279 currently lists $a(5)=120$ and $a(6)=5040$, attained by $\{40,45,48,50,60\}$ and $\{210,216,220,224,225,240\}$; these sets are special but not minimal. For $R=10$ the set $D$ is given below.}\label{tab:min}
+\end{table}
+
+For $R=10$,
+\begin{gather*}
+a(10)=1548043078982400=2^{8}\cdot3^4\cdot5^2\cdot7^2\cdot11^2\cdot13\cdot17\cdot43\cdot53=426599173\,b(10)=\tau(D),\\
+D=\{0,5355,6048,13440,13770,17136,17280,18060,22680,38080\},
+\end{gather*}
+with special translate $717086060853120+D$. The set $D$ was first found by a search restricted to sets with an element $o$ such that $\mu_o$ is $13$-smooth and every element lies within $3\cdot10^4$ of $o$. Its minimality comes from the scan of $\tau=b(10)k$, $b(10)=3628800$, with the first of the three programs above, over all $k\le426599173$: it finds no set with $10$ elements for $k<426599173$ and finds $D$ (up to translation) at $k=426599173$. The range was split into blocks of $2\cdot10^5$ values of $k$ run on two machines; the union of the logged blocks covers $1\le k\le426599173$ without gaps, and no value of $k$ exceeded the capacity of the program's table of divisors (all quantities stay below $2^{63}$). The scan took about two days on two desktop computers, with some thirty threads in all. For $R=10$ this rests on a single program: the third program confirms that there is no set for $k\le400000$, that is, $\tau\le1451520000000$, but we have not run it over the whole range, which would take it several weeks. We have not checked whether the minimiser is unique up to reflection.
+
+For $R=11$ we know only bounds. Every $10$-element subset of an $11$-element special set has $\tau$ dividing that of the set, so $a(11)\ge a(10)$, and equality is impossible because $2^9\mid b(11)$ while $2^9\nmid a(10)$. A search restricted to sets with an element $o$ such that $\mu_o$ is $7$-smooth and every element lies within $6\cdot10^4$ of $o$ gives
+\begin{gather*}
+a(10)\ <\ a(11)\ \le\ 1771534996138653729984000=\tau(E),\\
+1771534996138653729984000=2^{9}\cdot3^6\cdot5^3\cdot7\cdot11^2\cdot13\cdot17^2\cdot19\cdot29\cdot31\cdot47\cdot89\cdot167,\\
+E=\{0,900,2880,3510,5400,6240,6345,6400,6912,9600,10800\},
+\end{gather*}
+with special translate $1447712758224486956217600+E$; here $o=5400$. So $\log a(11)\le55.83$. That search is exhaustive within its class for $\tau\le9.7\cdot10^{24}$, and $E$ has the least $\tau$ in that class; a search with $11$-smooth $\mu_o$ and elements within $1.2\cdot10^4$ of $o$ finds $E$ again, now with $o=2880$, and no set of smaller $\tau$. Beyond these classes we have searched much less (with $13$-smooth $\mu_o$ and elements within $2\cdot10^4$ of $o$ there is no set with $\tau\le10^{22}$), so we do not know whether the bound is sharp.
+
+The values $\log a(R)/R^2$ for $R=5,\dots,10$ are $0.17$, $0.23$, $0.24$, $0.26$, $0.28$, $0.35$, and $\log a(R)/R^3$ are $0.034$, $0.038$, $0.034$, $0.033$, $0.031$, $0.035$. For $R=7,8,9,10$ the local exponents
+\[
+\log\bigl(\log a(R)/\log a(R-1)\bigr)\big/\log\bigl(R/(R-1)\bigr)
+\]
+are $2.36$, $2.62$, $2.48$ and $4.24$. The largest prime factor of $a(R)$ is $13$, $23$, $41$, $53$ for $R=7,8,9,10$, and the minimal sets of Table~\ref{tab:min} have $\log\Delta/R=0.98$, $0.95$, $0.83$, $1.05$; their weighted mean level size $A/\log\tau$ is $4.60$, $4.69$, $4.43$, $4.63$, so it does not grow over this range. The data are too short to discriminate between $R^2$ and $R^3$.
+
+\subsection*{Minimal diameter}
+Let $D_{\min}(R)$ be the least diameter of a set of $R$ integers satisfying \eqref{star}, that is, the least value of $m_R-m_1$ over special sets with $R$ elements. An exhaustive depth-first search (pruned by the exact values for fewer elements, which is sound because \eqref{star} is hereditary), carried out by two independent programs, gives
+\[
+D_{\min}(R)=1,\ 2,\ 4,\ 8,\ 16,\ 32,\ 120,\ 272\qquad(R=2,\dots,9).
+\]
+So the bound $2^{R-2}$ of Lemma~\ref{lem:vp} is attained for $R\le7$ (for $R=7$ by the set $\{0,5,8,14,16,20,32\}$) and not for $R=8,9$, as Theorem~\ref{thm:diam} predicts for large $R$. Extremal sets for $R=8$ and $R=9$ are
+\[
+\{0,8,15,36,40,72,90,120\}\qquad\text{and}\qquad\{0,14,56,64,119,128,164,224,272\}.
+\]
+The sets of minimal diameter are not the sets of minimal $\tau$: these two have $\tau=235569600$ and $\tau=49249593993600$.
+
+All inequalities of this paper were checked numerically on the sets above. The scan for $R=9$ takes between a few seconds and about fifty minutes on a desktop computer, depending on the program. The search and verification scripts and the logs of the scan for $R=10$ and of the search for $R=11$ are included as ancillary files with this preprint.
+
+\section{Open problems}
+
+\begin{enumerate}
+\item Determine the order of $\min\log\tau$ and of $\min\log m_R$: is it $R^2$ (up to logarithms), $R^3$, or in between? By Theorem~\ref{thm:tradeoff} and Proposition~\ref{prop:C}, reaching $\log\tau\le R^{3-\delta}$ requires $\log\Delta-\delta_R\gg R^{1+\delta}$, and reaching $R^{2+o(1)}$ requires diameter $e^{R^{2-o(1)}}$ with average level size $R^{1-o(1)}$.
+\item Is $\log\tau\gg R^2\log R$? This holds for aligned sets (Corollary~\ref{cor:aligned}). By Theorem~\ref{thm:barrier2} and Proposition~\ref{prop:free} it cannot follow, in general, from (M1)--(M3) and the level structures of the primes $p<R$; a proof of it, or of $\log\tau\gg R^{2+\delta}$, must use that the levels of the primes $p\ge R$ have weights $\log p$ with distinct primes $p$ (Remark~\ref{rem:model}). In the other direction, is there a family of special sets with $\log\tau=o(R^2\log R)$? It would have to be non-aligned.
+\item Determine the constants for aligned sets. By Corollaries~\ref{cor:aligned} and~\ref{cor:Bexact}, the least value of $\log\Delta$ over aligned sets is between $0.3644\,R\log R$ and $2R\log R$ asymptotically, and aligned sets with $\log\Delta\le(2+o(1))R\log R$ have $\log\tau$ between $\frac1{300}R^3\log R$ and $\frac56R^3\log R$.
+\item Does $\log m_R\ge(2-o(1))(\log2/\pi^2)R^2$ hold for special sets? Theorem~\ref{thm:two} gives this for $\tau$ only.
+\item Determine the constant in $\min\log\Delta\asymp R\log R$. By Theorems~\ref{thm:diam} and~\ref{thm:B} it lies between $\frac13$ and $2$, and it is at least $\frac38$ under the $abc$ conjecture (Remark~\ref{rem:constr}(4)). If it were $\frac13$, then $\min\log\tau=o(R^3\log R)$ by Corollary~\ref{cor:upper}. Is it $\frac12$?
+\item Prove Hypothesis~S of Remark~\ref{rem:constr}(2), which gives the constant $\frac12$ for the diameter and $\frac1{12}$ for $\log\tau$; or find, for integer-valued counts, a lower-bound sieve weight of degree $cS$ with $c<2$ (Remark~\ref{rem:constr}(1)). Is $\min\log\tau=o(R^3\log R)$?
+\item Determine the least total weight of a weighted level system of size $R$. By Theorem~\ref{thm:barrier} it lies between $(0.1405-o(1))R^2$ and $1.165\,R^2+O(R\log R)$. What is the least total weight of a system that contains chains \eqref{chains} at all primes $p<R$ (Theorem~\ref{thm:barrier2})?
+\item Compute $a(11)$, or improve the bounds $a(10)<a(11)\le1771534996138653729984000$ of Section~\ref{sec:comp}. Is the minimiser for $R=10$ unique up to reflection?
+\end{enumerate}
+
+\subsection*{Acknowledgements}
+We thank D.~R.~Heath-Brown for sending us a copy of \cite{HB99}. The arguments and computations in this paper were developed with extensive assistance from AI models (Anthropic's Claude). The author has checked the proofs and all numerical claims.
+
+\begin{thebibliography}{99}
+
+\bibitem{BET}
+A.~Balog, P.~Erd\H{o}s and G.~Tenenbaum, \emph{On arithmetic functions involving consecutive divisors}, in: Analytic Number Theory (Allerton Park, 1989), Progr. Math. 85, Birkh\"auser, Boston, 1990, 77--90.
+
+\bibitem{BS}
+F.~Beukers and H.~P.~Schlickewei, \emph{The equation $x+y=1$ in finitely generated groups}, Acta Arith. \textbf{78} (1996), 189--199.
+
+\bibitem{EP368}
+T.~F.~Bloom, \emph{Erd\H{o}s problem \#368}, \url{https://www.erdosproblems.com/368}, accessed December 2026.
+
+\bibitem{EST}
+P.~Erd\H{o}s, C.~L.~Stewart and R.~Tijdeman, \emph{Some diophantine equations with many solutions}, Compositio Math. \textbf{66} (1988), 37--56.
+
+\bibitem{Eve}
+J.-H.~Evertse, \emph{On equations in $S$-units and the Thue--Mahler equation}, Invent. Math. \textbf{75} (1984), 561--584.
+
+\bibitem{FT91}
+\'E.~Fouvry and G.~Tenenbaum, \emph{Entiers sans grand facteur premier en progressions arithm\'etiques}, Proc. London Math. Soc. (3) \textbf{63} (1991), 449--494.
+
+\bibitem{Gra93}
+A.~Granville, \emph{Integers, without large prime factors, in arithmetic progressions. II}, Philos. Trans. Roy. Soc. London Ser. A \textbf{345} (1993), 349--362.
+
+\bibitem{HB84}
+D.~R.~Heath-Brown, \emph{The divisor function at consecutive integers}, Mathematika \textbf{31} (1984), 141--149.
+
+\bibitem{HB87}
+D.~R.~Heath-Brown, \emph{Consecutive almost-primes}, J. Indian Math. Soc. (N.S.) \textbf{52} (1987), 39--49.
+
+\bibitem{HB99}
+D.~R.~Heath-Brown, \emph{A note on the paper ``Consecutive almost-primes''}, J. Indian Math. Soc. (N.S.) \textbf{66} (1999), 203--205.
+
+\bibitem{Hil85}
+A.~Hildebrand, \emph{On a conjecture of Balog}, Proc. Amer. Math. Soc. \textbf{95} (1985), 517--523.
+
+\bibitem{Hil97}
+A.~Hildebrand, \emph{Multiplicative properties of consecutive integers}, in: Analytic Number Theory (Kyoto, 1996), ed. Y.~Motohashi, London Math. Soc. Lecture Note Ser. 247, Cambridge Univ. Press, 1997, 103--118.
+
+\bibitem{Kri}
+J.-L.~Krivine, \emph{Constantes de Grothendieck et fonctions de type positif sur les sph\`eres}, Adv. Math. \textbf{31} (1979), 16--30.
+
+\bibitem{Lan}
+N.~S.~Landkof, \emph{Foundations of Modern Potential Theory}, Springer, Berlin, 1972.
+
+\bibitem{MM}
+G.~Martin and W.~Miao, \emph{$abc$ triples}, Funct. Approx. Comment. Math. \textbf{55} (2016), 145--176.
+
+\bibitem{OEIS}
+OEIS Foundation, \emph{Sequence A221279}, The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A221279}, accessed December 2026.
+
+\bibitem{Oes}
+J.~Oesterl\'e, \emph{Nouvelles approches du ``th\'eor\`eme'' de Fermat}, S\'eminaire Bourbaki 1987/88, Exp.~694, Ast\'erisque \textbf{161--162} (1988), 165--186.
+
+\bibitem{ST}
+E.~B.~Saff and V.~Totik, \emph{Logarithmic Potentials with External Fields}, Springer, Berlin, 1997.
+
+\bibitem{SY}
+C.~L.~Stewart and K.~Yu, \emph{On the $abc$ conjecture, II}, Duke Math. J. \textbf{108} (2001), 169--181.
+
+\end{thebibliography}
+
+\end{document}
