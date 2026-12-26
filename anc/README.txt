@@ -25,5 +25,7 @@ a9_scan.log, a9_check2.log   R = 9 with programs 1 and 2.
 
 h11_p7_x6e4_T97e23.log  the R = 11 hub search above; its last SET line is the set E
                 of the paper (translated so that min E = 0).
+h11_p7_x15e4_T178e22.log  the same search with Xmax = 1.5e5 and Tmax = 1.78e24
+                (python hub_big.py 11 1.78e24 12 - 1.5e5); finds E again and nothing smaller.
 
 Requirements: Python 3, numpy, numba.
