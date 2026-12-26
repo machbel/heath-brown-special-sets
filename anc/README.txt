@@ -9,7 +9,6 @@ verify6.py      exact verification of a set D: CRT translate, definition, both f
 check_sets.py   checks the sets for R = 10 and R = 11 given in the paper.
 hub_big.py      hub search (sets with a point o whose mu_o is smooth over given primes,
                 all points within Xmax of o); finds the least tau below Tmax.
-                R = 11:  python hub_big.py 11 9.7e24 19 - 6e4
 check_coverage.py  python check_coverage.py a10_k*.log
                 checks that the blocks of the R = 10 scan cover 1 <= k <= 426599173.
 
@@ -23,9 +22,12 @@ The only HIT is at k = 426599173 (tau = 1548043078982400). The run for k in
 a10_program3_k1_400000.log   program 3, R = 10, k <= 400000.
 a9_scan.log, a9_check2.log   R = 9 with programs 1 and 2.
 
-h11_p7_x6e4_T97e23.log  the R = 11 hub search above; its last SET line is the set E
+h11_p11_x4e4_T178e22.log  R = 11 hub search with 11-smooth mu_o, Xmax = 4e4
+                (python hub_big.py 11 1.78e24 12 11 4e4); its first SET line is the set E
                 of the paper (translated so that min E = 0).
+h11_p7_x6e4_T97e23.log  R = 11 hub search with 7-smooth mu_o, Xmax = 6e4; least tau
+                1771534996138653729984000 in that class.
 h11_p7_x15e4_T178e22.log  the same search with Xmax = 1.5e5 and Tmax = 1.78e24
-                (python hub_big.py 11 1.78e24 12 - 1.5e5); finds E again and nothing smaller.
+                (python hub_big.py 11 1.78e24 12 - 1.5e5); finds the same least tau again.
 
 Requirements: Python 3, numpy, numba.

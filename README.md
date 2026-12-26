@@ -27,9 +27,9 @@ a(R) is the least τ over special sets with R elements (OEIS [A221279](https://o
 | 8 | **18083520** | new |
 | 9 | **5182531200** | new |
 | 10 | **1548043078982400** | new; rests on a single program (a full scan, k ≤ 426599173) |
-| 11 | a(10) < a(11) ≤ **1771534996138653729984000** | upper bound from an explicit set |
+| 11 | a(10) < a(11) ≤ **584662257575450518464000** | upper bound from an explicit set |
 
-The R = 11 upper bound comes from E = {0, 900, 2880, 3510, 5400, 6240, 6345, 6400, 6912, 9600, 10800}, whose translate 1447712758224486956217600 + E is special.
+The R = 11 upper bound comes from E = {0, 2730, 2880, 3276, 4480, 4680, 4992, 5355, 5760, 7280, 18720}, whose translate 427087999326923545403520 + E is special. It is the set of least τ found by a hub search (see the paper); whether it is optimal is open.
 
 ## Reproducing
 
