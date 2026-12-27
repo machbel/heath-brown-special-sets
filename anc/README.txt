@@ -22,9 +22,11 @@ The only HIT is at k = 426599173 (tau = 1548043078982400). The run for k in
 a10_program3_k1_400000.log   program 3, R = 10, k <= 400000.
 a9_scan.log, a9_check2.log   R = 9 with programs 1 and 2.
 
-h11_p11_x4e4_T178e22.log  R = 11 hub search with 11-smooth mu_o, Xmax = 4e4
-                (python hub_big.py 11 1.78e24 12 11 4e4); its first SET line is the set E
+h11_p11_x8e4_T5847e20.log  R = 11 hub search with 11-smooth mu_o, Xmax = 8e4
+                (python hub_big.py 11 5.847e23 12 11 8e4); its SET line is the set E
                 of the paper (translated so that min E = 0).
+h11_p11_x4e4_T178e22.log  the same with Xmax = 4e4 and Tmax = 1.78e24; least tau
+                584662257575450518464000 in that class.
 h11_p7_x6e4_T97e23.log  R = 11 hub search with 7-smooth mu_o, Xmax = 6e4; least tau
                 1771534996138653729984000 in that class.
 h11_p7_x15e4_T178e22.log  the same search with Xmax = 1.5e5 and Tmax = 1.78e24
