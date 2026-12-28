@@ -31,5 +31,9 @@ h11_p7_x6e4_T97e23.log  R = 11 hub search with 7-smooth mu_o, Xmax = 6e4; least 
                 1771534996138653729984000 in that class.
 h11_p7_x15e4_T178e22.log  the same search with Xmax = 1.5e5 and Tmax = 1.78e24
                 (python hub_big.py 11 1.78e24 12 - 1.5e5); finds the same least tau again.
+h11_p11_x2e5_T1128e19.log  11-smooth mu_o, Xmax = 2e5, Tmax = 1.128e22
+                (python hub_big.py 11 1.128e22 19 11 2e5); finds only E.
+h11_p13_x8e4_T1128e19.log  13-smooth mu_o, Xmax = 8e4, Tmax = 1.128e22
+                (python hub_big.py 11 1.128e22 12 11,13 8e4); finds only E.
 
 Requirements: Python 3, numpy, numba.
