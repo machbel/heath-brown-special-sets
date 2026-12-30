@@ -35,5 +35,16 @@ h11_p11_x2e5_T1128e19.log  11-smooth mu_o, Xmax = 2e5, Tmax = 1.128e22
                 (python hub_big.py 11 1.128e22 19 11 2e5); finds only E.
 h11_p13_x8e4_T1128e19.log  13-smooth mu_o, Xmax = 8e4, Tmax = 1.128e22
                 (python hub_big.py 11 1.128e22 12 11,13 8e4); finds only E.
+h11_p13_x12e4_T1128e19.log, h11_p13_x12e4_T1128e19_r672.log
+                13-smooth mu_o, Xmax = 1.2e5, Tmax = 1.128e22
+                (python hub_big.py 11 1.128e22 12 11,13 1.2e5); the run was stopped
+                after 672 first vertices and resumed with START=672 (second log).
+                Together they find only E.
+h11_p17_x8e4_T1128e19.log, h11_p17_x8e4_T1128e19_r228.log
+                17-smooth mu_o, Xmax = 8e4, Tmax = 1.128e22
+                (python hub_big.py 11 1.128e22 19 11,13,17 8e4); stopped after 228
+                first vertices and resumed with START=228. Together they find only E.
+hub_big.py: the environment variable START=k skips the first k first vertices
+                (in the order of the progress lines), to resume a stopped run.
 
 Requirements: Python 3, numpy, numba.

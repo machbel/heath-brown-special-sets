@@ -345,7 +345,11 @@ def main():
     solbuf = np.zeros((no, 8, R + 1), dtype=np.int64)
     # small first-vertex index = large |x1| (fast); process in chunks with progress lines
     chunk = max(th * 4, 16)
-    for lo in range(0, no, chunk):
+    # START=k resumes a stopped run: first vertices order[k:] only (earlier ones already done)
+    start = int(os.environ.get('START', 0))
+    if start:
+        print('resume from', start, flush=True)
+    for lo in range(start, no, chunk):
         hi = min(no, lo + chunk)
         r_ = np.zeros(hi - lo, dtype=np.int64)
         n_ = np.zeros((hi - lo, R + 1), dtype=np.int64)
@@ -357,7 +361,7 @@ def main():
                 print("HIT tau", b * int(s_[t, q, R]), "D", sorted(int(x) for x in s_[t, q, :R]), flush=True)
         print("progress %d/%d first |x| down to %d  t=%.1f nodes=%d bound=%d" % (hi, no, abs(int(V[order[hi - 1]])), time.time() - t0, int(nodes[:hi, 0].sum()), b * int(UB[0])), flush=True)
     found = set()
-    for t in range(no):
+    for t in range(start, no):
         for s in range(min(res[t], 8)):
             D = sorted(int(x) for x in solbuf[t, s, :R])
             D = tuple(x - D[0] for x in D)
