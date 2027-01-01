@@ -42,6 +42,21 @@ python check_coverage.py a10_k*.log        # checks that the R = 10 scan covers 
 python a_search.py 9 1 42846 8 200000      # recomputes a(9) = 120960*42845 (k_hi exclusive; ~30 s)
 ```
 
+### The R = 10 scan
+
+a(10) = 3628800 · 426599173 comes from scanning every k with 1 ≤ k ≤ 426599173 (τ = 3628800 k) with program 1. The scan was run in six blocks, one log each; the fourth argument is the number of threads (any value; it does not change the result) and the last is the chunk size:
+
+```
+python a_search.py 10 1 2200001 8 200000           # a10_k1_2200000.log
+python a_search.py 10 2200001 40000001 8 200000    # a10_k2200001_40000000.log
+python a_search.py 10 40000001 197000001 8 200000  # a10_k40000001_197000000.log
+python a_search.py 10 197000001 200000001 8 200000 # a10_k197000001_200000000.log
+python a_search.py 10 200000001 260000001 8 200000 # a10_k200000001_260000000.log
+python a_search.py 10 260000001 426599174 8 200000 # a10_k260000001_426599173.log
+```
+
+k_hi is exclusive. The only HIT is at k = 426599173. The logged runs took about 127 hours of wall time in total. Some were launched with a larger k_hi and stopped once their block was covered, as their first lines show; `check_coverage.py` confirms that the logged chunks cover the whole range with no gaps. To check the HIT alone, run `python a_search.py 10 426599173 426599174 1 1`. Program 3, written independently, was run only for k ≤ 400000 as a partial cross-check: `python a_search3.py 10 1 400001 8 20000` (a10_program3_k1_400000.log).
+
 ## Provenance
 
 The arguments and computations were developed with extensive assistance from AI models, and automated adversarial referee passes checked the proofs and the numerical claims. The author has checked the proofs and all numerical claims. No independent human mathematician has refereed the paper yet.

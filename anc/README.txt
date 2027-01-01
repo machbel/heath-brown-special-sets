@@ -19,6 +19,15 @@ Logs of the R = 10 scan with program 1 (tau = 3628800 k), split by range of k:
 The only HIT is at k = 426599173 (tau = 1548043078982400). The run for k in
 [40000001, 197000001) was stopped once that range was covered; the range
 [197000001, 200000001) was run separately.
+Commands for these blocks (k_hi exclusive; the fourth argument, the number of
+threads, does not change the result):
+  python a_search.py 10 1 2200001 8 200000
+  python a_search.py 10 2200001 40000001 8 200000
+  python a_search.py 10 40000001 197000001 8 200000
+  python a_search.py 10 197000001 200000001 8 200000
+  python a_search.py 10 200000001 260000001 8 200000
+  python a_search.py 10 260000001 426599174 8 200000
+The HIT alone:  python a_search.py 10 426599173 426599174 1 1
 a10_program3_k1_400000.log   program 3, R = 10, k <= 400000.
 a9_scan.log, a9_check2.log   R = 9 with programs 1 and 2.
 
